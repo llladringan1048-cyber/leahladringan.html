@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leah's Corner | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+
+<!--
+=====================================================================
+ HOW TO USE THIS FILE (no coding needed!)
+
+ 1. On Neocities, upload this file and keep the name  index.html
+ 2. Make three folders:  images   audio   files
+ 3. Put your pictures in "images" using EXACTLY these names (jpg or png!):
+      leah  (a photo of you, optional)
+      arcane  avatar  gravityfalls  stevenuniverse
+      ponyo  mha  aot  haikyuu  bananafish  ghibli
+      hamilton  wicked  heathers  meangirls  evanhansen  epic
+      roblox  mobilelegends  rhythmhive  minecraft
+      ukulele  piano  crochet  mcr (album cover for the spinning disc)
+      drawing1  drawing2  drawing3  drawing4  drawing5  drawing6
+
+    HOW TO ADD REAL PHOTO CUT-OUT STICKERS:
+      Save transparent .png cutouts of real photos inside your "images"
+      folder and drop them into the pocket pile or anywhere on the page:
+        <img class="cut-img" data-img="images/ukulele-cutout"
+             style="left:4%;top:28%;--w:125px;--r:-16deg" alt="ukulele">
+
+ 4. Put your song in "audio" and name it:  i-dont-love-you.mp3
+ 5. Anything shown in RED italic text is a note to you. Replace it.
+ 6. If a picture is missing, you just see a pretty empty frame,
+    so the site never breaks while you are still adding things.
+=====================================================================
+-->
+
+<style>
+:root{
+  --burgundy:#4a0e1c;
+  --wine:#6e1426;
+  --plaid:#7a1f1f;
+  --parch:#ede0c4;
+  --parch2:#dfcba3;
+  --tan:#b8832c;
+  --amber:#d98a36;
+  --glow:#ffd98e;
+  --brown:#472c1a;
+  --ink:#1c0f0a;
+  --black:#0f0908;
+  --cream:#f7ebd2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Times New Roman',Times,Georgia,serif;
+  font-size:1.12rem;color:var(--ink);line-height:1.55;
+  min-height:100vh;overflow-x:hidden;
+  background-color:#784b20;
+  background-image:
+    linear-gradient(135deg,#b56724 25%,transparent 25%),
+    linear-gradient(225deg,#b56724 25%,transparent 25%),
+    linear-gradient(45deg,#382114 25%,transparent 25%),
+    linear-gradient(315deg,#382114 25%,#784b20 25%);
+  background-size:64px 64px;
+  background-position:32px 0,32px 0,0 0,0 0;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(90deg,rgba(0,0,0,.10) 0 1px,transparent 1px 4px),
+    radial-gradient(ellipse at center,transparent 35%,rgba(10,2,2,.82) 100%);
+}
+a{color:var(--wine);font-weight:bold}
+h1,h2,h3{font-weight:normal}
+
+/* ---------- REALISTIC FAIRY LIGHTS (draping wire, brass sockets, glass bulbs & warm halos) ---------- */
+.lights-wrap{
+  position:fixed;top:0;left:0;right:0;height:85px;z-index:45;pointer-events:none;overflow:visible;
+}
+.lights-wire{
+  position:absolute;top:0;left:0;width:100%;height:54px;
+  filter:drop-shadow(0 3px 3px rgba(0,0,0,.75));
+}
+.lights{
+  position:absolute;top:0;left:0;right:0;height:70px;
+}
+.bulb-unit{
+  position:absolute;transform-origin:50% 0;
+}
+/* Brass socket cap */
+.bulb-socket{
+  width:7px;height:7px;margin:0 auto;
+  background:linear-gradient(90deg,#2a1d11,#8c6638 45%,#3d2917);
+  border:1px solid #0d0704;border-radius:1px 1px 0 0;
+  box-shadow:0 2px 3px rgba(0,0,0,.8);
+}
+/* Teardrop glass bulb with filament core & specular highlight */
+.bulb-glass{
+  width:11px;height:17px;margin:-1px auto 0;position:relative;
+  border-radius:42% 42% 50% 50% / 35% 35% 65% 65%;
+  background:radial-gradient(circle at 50% 55%, #fffef2 0%, #ffe699 35%, #ffaa33 78%, rgba(217,110,20,.85) 100%);
+  box-shadow:
+    inset 0 -2px 3px rgba(180,75,10,.6),
+    0 0 8px 2px rgba(255,214,120,.85),
+    0 0 22px 7px rgba(255,168,52,.45),
+    0 0 42px 14px rgba(255,130,30,.22);
+  animation:bulbFlicker 4.5s infinite ease-in-out;
+}
+/* Hot tungsten filament inside */
+.bulb-glass::before{
+  content:"";position:absolute;left:50%;top:4px;transform:translateX(-50%);
+  width:3px;height:7px;border-radius:50%;
+  background:#ffffff;box-shadow:0 0 4px #fff, 0 0 6px #ffea9f;
+}
+/* Glass reflection glint */
+.bulb-glass::after{
+  content:"";position:absolute;left:2px;top:3px;width:2.5px;height:6px;
+  border-radius:50%;background:rgba(255,255,255,.85);transform:rotate(-18deg);
+}
+.bulb-unit.warm-amber .bulb-glass{
+  background:radial-gradient(circle at 50% 55%, #fff9e6 0%, #ffc46b 38%, #e86f1c 80%, rgba(168,54,10,.88) 100%);
+  box-shadow:
+    inset 0 -2px 3px rgba(140,40,8,.7),
+    0 0 8px 2px rgba(255,165,75,.85),
+    0 0 22px 7px rgba(235,112,32,.45),
+    0 0 40px 12px rgba(200,75,15,.2);
+}
+@keyframes bulbFlicker{
+  0%,100%{opacity:1;filter:brightness(1)}
+  48%{opacity:.94;filter:brightness(.95)}
+  50%{opacity:.78;filter:brightness(.82)}
+  52%{opacity:.98;filter:brightness(1.03)}
+  76%{opacity:.88;filter:brightness(.9)}
+}
+
+/* ---------- burgundy notched / spiked frame ---------- */
+.frame{
+  position:relative;z-index:2;max-width:960px;margin:74px auto 40px;
+  background:
+    repeating-linear-gradient(45deg,rgba(0,0,0,.14) 0 2px,transparent 2px 6px),
+    var(--burgundy);
+  padding:28px 26px 32px;border-radius:2px;
+  border:3px solid var(--black);
+  box-shadow:0 0 0 2px var(--tan),10px 10px 0 rgba(0,0,0,.85);
+}
+.frame::before{content:"";position:absolute;inset:9px;border:2px dashed rgba(247,235,210,.55);border-radius:0;pointer-events:none}
+.sc{position:absolute;pointer-events:none}
+.sc.t{left:0;right:0;top:-10px;height:10px;
+  background:linear-gradient(135deg,transparent 50%,var(--burgundy) 50%) 0 0/16px 10px repeat-x,
+             linear-gradient(225deg,transparent 50%,var(--burgundy) 50%) 0 0/16px 10px repeat-x}
+.sc.b{left:0;right:0;bottom:-10px;height:10px;
+  background:linear-gradient(45deg,transparent 50%,var(--burgundy) 50%) 0 0/16px 10px repeat-x,
+             linear-gradient(315deg,transparent 50%,var(--burgundy) 50%) 0 0/16px 10px repeat-x}
+.sc.l{top:0;bottom:0;left:-10px;width:10px;
+  background:linear-gradient(135deg,transparent 50%,var(--burgundy) 50%) 0 0/10px 16px repeat-y,
+             linear-gradient(45deg,transparent 50%,var(--burgundy) 50%) 0 0/10px 16px repeat-y}
+.sc.r{top:0;bottom:0;right:-10px;width:10px;
+  background:linear-gradient(225deg,transparent 50%,var(--burgundy) 50%) 0 0/10px 16px repeat-y,
+             linear-gradient(315deg,transparent 50%,var(--burgundy) 50%) 0 0/10px 16px repeat-y}
+
+/* Realistic tactile cut-out corner ornaments */
+.ribbon-cut{
+  position:absolute;top:-32px;left:-28px;width:132px;height:auto;transform:rotate(-16deg);
+  filter:drop-shadow(5px 9px 7px rgba(0,0,0,.82));z-index:8;pointer-events:none
+}
+.leaf-corner{
+  position:absolute;top:-34px;right:18px;width:112px;height:auto;transform:rotate(14deg);
+  filter:drop-shadow(5px 9px 7px rgba(0,0,0,.82));z-index:8;pointer-events:none
+}
+
+.inner{position:relative;background:
+   repeating-linear-gradient(45deg,rgba(0,0,0,.07) 0 1px,transparent 1px 4px),
+   repeating-linear-gradient(-45deg,rgba(255,255,255,.05) 0 1px,transparent 1px 4px),#7d7068;
+  padding:20px;border:3px solid var(--cream);outline:3px solid var(--black);outline-offset:-8px}
+
+/* ---------- banner ---------- */
+.banner{
+  position:relative;text-align:center;padding:28px 14px 24px;margin-bottom:18px;
+  border:3px solid var(--cream);box-shadow:inset 0 0 0 3px var(--black),4px 4px 0 var(--black);
+  background:
+    repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 2px,transparent 2px 8px),
+    linear-gradient(180deg,#240910,#120508);
+}
+.banner h1{
+  font-family:'UnifrakturCook',serif;
+  font-size:clamp(2.3rem,8vw,4.3rem);
+  color:var(--cream);
+  text-shadow:3px 3px 0 #000,-1px -1px 0 #000,5px 5px 0 var(--wine);
+  letter-spacing:.03em;line-height:1.05;
+}
+.banner p{font-family:'Times New Roman',Times,Georgia,serif;color:var(--amber);font-style:italic;letter-spacing:.14em;margin-top:6px;text-shadow:1px 1px 0 #000}
+
+/* ---------- nav ---------- */
+.nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 24px;background:var(--black);
+  border:3px solid var(--cream);box-shadow:4px 4px 0 rgba(0,0,0,.6);padding:12px 10px;margin-bottom:20px}
+.nav button{background:none;border:0;color:var(--cream);font-family:'Times New Roman',Times,Georgia,serif;font-size:1.05rem;font-weight:bold;
+  text-transform:uppercase;letter-spacing:.1em;cursor:pointer;padding:4px 8px;border-bottom:2px solid transparent;transition:.2s}
+.nav button:hover{color:var(--amber);border-bottom-color:var(--amber)}
+
+/* ---------- parchment ---------- */
+.parch{
+  position:relative;color:var(--ink);border-radius:2px;border:2px solid var(--black);
+  padding:26px 28px;margin-bottom:20px;
+  background:
+    repeating-linear-gradient(0deg,rgba(70,40,15,.05) 0 1px,transparent 1px 3px),
+    radial-gradient(circle at 82% 22%,transparent 34px,rgba(90,50,20,.28) 36px,rgba(90,50,20,.14) 40px,transparent 44px),
+    radial-gradient(circle at 12% 88%,transparent 22px,rgba(90,50,20,.22) 24px,transparent 28px),
+    linear-gradient(180deg,#f5e7ca,var(--parch2));
+  box-shadow:inset 0 0 28px rgba(70,35,10,.38),5px 5px 0 rgba(0,0,0,.75)}
+
+/* intro card */
+.me{display:grid;grid-template-columns:170px 1fr;gap:26px;align-items:center}
+.photo{width:160px;height:200px;border-radius:80px 80px 2px 2px;overflow:hidden;position:relative;
+  border:4px solid var(--black);box-shadow:0 0 0 2px var(--tan),5px 5px 0 rgba(0,0,0,.65);
+  background:radial-gradient(circle,var(--wine),var(--black));display:flex;align-items:center;justify-content:center}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(.92)}
+.photo .placeholder-botanical{width:96px;height:auto;filter:drop-shadow(3px 6px 5px rgba(0,0,0,.85))}
+.me h2{font-family:'UnifrakturCook',serif;font-size:clamp(1.9rem,5vw,2.8rem);color:var(--burgundy);line-height:1.08;text-shadow:1px 1px 0 rgba(0,0,0,.2)}
+.course{font-family:'Times New Roman',Times,Georgia,serif;font-style:italic;font-weight:bold;color:var(--wine);font-size:1.15rem;margin:4px 0 12px;border-bottom:2px solid var(--black);padding-bottom:8px}
+.facts{list-style:none}
+.facts li{margin:5px 0}
+.facts b{display:inline-block;min-width:84px;font-family:'Times New Roman',Times,Georgia,serif;font-weight:bold;font-size:1.08rem;color:var(--wine)}
+@media(max-width:640px){.me{grid-template-columns:1fr;text-align:center;justify-items:center}.facts b{display:block}}
+
+.welcome{font-size:1.2rem}
+.welcome::first-letter{font-family:'UnifrakturCook',serif;font-size:3.6rem;float:left;line-height:.85;margin:4px 8px 0 0;color:var(--burgundy)}
+.welcome .sig{display:block;text-align:right;font-family:'Times New Roman',Times,Georgia,serif;font-style:italic;font-weight:bold;font-size:1.25rem;color:var(--wine);margin-top:6px}
+
+/* ---------- door cards ---------- */
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:22px;padding:8px 4px 4px}
+.door{cursor:pointer;text-align:center;color:var(--cream);font-family:'Times New Roman',Times,Georgia,serif;font-size:1.05rem;font-weight:bold;
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.15) 0 2px,transparent 2px 6px),linear-gradient(180deg,#5e1222,#1f060c);
+  border:4px solid var(--black);box-shadow:0 0 0 2px var(--tan),inset 0 0 18px #000,6px 6px 0 rgba(0,0,0,.75);
+  border-radius:95px 95px 2px 2px;padding:30px 14px 22px;transition:.25s}
+.door:hover{transform:translate(-2px,-6px);border-color:var(--cream);box-shadow:0 0 0 2px var(--amber),inset 0 0 18px #000,8px 10px 0 #000}
+.door .ic{display:block;margin:0 auto 10px;height:56px;width:auto;filter:drop-shadow(3px 6px 5px rgba(0,0,0,.85))}
+.door small{display:block;font-family:'Times New Roman',Times,Georgia,serif;font-style:italic;font-weight:normal;font-size:1rem;color:var(--amber);margin-top:5px}
+
+footer{position:relative;z-index:2;text-align:center;padding:10px 10px 40px;color:var(--cream);font-style:italic;text-shadow:2px 2px 0 #000}
+
+/* ---------- panels (the opened domains) ---------- */
+.panel{position:fixed;inset:0;z-index:50;display:none;overflow-y:auto;padding:74px 14px 60px;
+  background:
+    repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 20px),
+    repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 2px,transparent 2px 20px),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 1px,transparent 1px 4px),#781d1d}
+.panel.open{display:block;animation:fadein .35s}
+@keyframes fadein{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+.sheet{position:relative;max-width:900px;margin:0 auto;
+  background:repeating-linear-gradient(45deg,rgba(0,0,0,.14) 0 2px,transparent 2px 6px),var(--burgundy);
+  padding:26px 24px 30px;border-radius:2px;border:3px solid var(--black);
+  box-shadow:0 0 0 2px var(--tan),10px 10px 0 rgba(0,0,0,.85)}
+.sheet::before{content:"";position:absolute;inset:9px;border:2px dashed rgba(247,235,210,.5);border-radius:0;pointer-events:none}
+.sheet .sc.t{
+  background:linear-gradient(135deg,transparent 50%,var(--burgundy) 50%) 0 0/16px 10px repeat-x,
+             linear-gradient(225deg,transparent 50%,var(--burgundy) 50%) 0 0/16px 10px repeat-x}
+.close{position:fixed;top:64px;right:16px;z-index:60;cursor:pointer;background:var(--black);color:var(--cream);
+  border:2px solid var(--cream);border-radius:2px;width:42px;height:42px;font-size:1.2rem;font-family:'Times New Roman',Times,Georgia,serif;
+  box-shadow:3px 3px 0 #000}
+.close:hover{background:var(--wine);color:var(--amber);border-color:var(--amber)}
+.title{text-align:center;padding:16px 8px 18px;border:3px solid var(--cream);box-shadow:inset 0 0 0 3px var(--black),4px 4px 0 var(--black);
+  background:linear-gradient(180deg,#240910,#120508);margin-bottom:6px;position:relative}
+.title h2{
+  font-family:'UnifrakturCook',serif;
+  color:var(--cream);
+  font-size:clamp(1.85rem,6vw,2.9rem);
+  text-shadow:3px 3px 0 #000,-1px -1px 0 #000,4px 4px 0 var(--wine);
+  line-height:1.1;
+}
+.title p{font-family:'Times New Roman',Times,Georgia,serif;font-style:italic;color:var(--amber);font-size:1.15rem;text-shadow:1px 1px 0 #000}
+
+/* box with red title tab */
+.box{position:relative;background:var(--parch);border:3px solid var(--black);box-shadow:7px 7px 0 var(--black);margin:26px 4px 8px}
+.box>h3{background:var(--wine);color:var(--cream);font-family:'Times New Roman',Times,Georgia,serif;font-weight:bold;font-size:1.28rem;letter-spacing:.04em;
+  padding:4px 14px;border-bottom:3px solid var(--black);text-shadow:2px 2px 0 #000}
+.box>.body{padding:16px 18px;
+  background:
+    repeating-linear-gradient(0deg,rgba(70,40,15,.06) 0 1px,transparent 1px 3px),
+    radial-gradient(circle,rgba(90,50,20,.16) 1px,transparent 1.5px) 0 0/4px 4px,var(--parch)}
+.box ul{padding-left:22px}
+.entry{border-left:4px solid var(--black);padding:4px 0 4px 14px;margin:14px 0}
+.entry b{color:var(--burgundy);font-size:1.18rem}
+.entry .when{display:block;font-style:italic;color:var(--brown)}
+.badge{display:inline-block;background:var(--black);color:var(--amber);font-family:'Times New Roman',Times,Georgia,serif;font-style:italic;font-size:.95rem;padding:1px 10px;border-radius:2px;margin-left:6px}
+.edit{color:#a81c14;font-style:italic}
+
+/* ---------- picture frames ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:18px;margin:10px 0}
+.pic{position:relative;margin:0;aspect-ratio:1/1;display:block;background:#fff;border:2px solid var(--black);border-radius:2px;
+  box-shadow:4px 5px 0 rgba(0,0,0,.75);
+  transform:rotate(var(--rot,-2deg));transition:.25s}
+.pic:nth-child(even){--rot:2.2deg}
+.pic:nth-child(3n){--rot:-1deg}
+.pic:nth-child(4n){--rot:1.4deg}
+.pic:hover{transform:rotate(0) scale(1.06);z-index:5;box-shadow:6px 8px 0 #000}
+.pic::before{content:"✦";position:absolute;left:5px;top:5px;right:5px;bottom:5px;display:flex;align-items:center;justify-content:center;
+  font-size:2rem;color:rgba(255,217,142,.5);background:radial-gradient(circle at 30% 30%,#6e1426,#17060a);box-shadow:inset 0 0 14px #000}
+.pic img{position:absolute;left:5px;top:5px;width:calc(100% - 10px);height:calc(100% - 10px);object-fit:cover;
+  filter:contrast(1.1) saturate(.88);box-shadow:inset 0 0 10px rgba(0,0,0,.5)}
+.pic figcaption{position:absolute;left:50%;right:auto;bottom:-15px;height:auto;width:max-content;max-width:125%;transform:translateX(-50%);
+  padding:2px 10px;background:var(--cream);border:1.5px solid var(--black);box-shadow:2px 2px 0 #000;
+  font-family:'Times New Roman',Times,Georgia,serif;font-style:italic;font-size:.95rem;line-height:1.1;color:var(--ink);z-index:2}
+.pic.wide{aspect-ratio:16/11}
+.pic.drawing{aspect-ratio:4/5;
+  background:linear-gradient(rgba(90,22,38,.18) 1px,transparent 1px) 0 0/14px 14px,linear-gradient(90deg,rgba(90,22,38,.18) 1px,transparent 1px) 0 0/14px 14px,#f7f0de}
+.pic.drawing::before{content:"✎";background:none;box-shadow:none;border:2px dashed rgba(90,22,38,.5);color:rgba(90,22,38,.5)}
+.grid{gap:38px 24px !important;padding:12px 6px 22px}
+.grid .pic:nth-child(odd){margin-top:8px}
+
+.pic.png{background:transparent;border:none;box-shadow:none}
+.pic.png::before{display:none}
+.pic.png img{
+  left:0;top:0;width:100%;height:100%;object-fit:contain;border-radius:0;box-shadow:none;
+  filter:contrast(1.06) sepia(.12) drop-shadow(3px 7px 6px rgba(0,0,0,.72))
+}
+
+.spot{display:grid;grid-template-columns:minmax(200px,1.1fr) 1.2fr;gap:20px;align-items:center;margin:8px 0 18px;
+  padding:14px;background:rgba(74,14,28,.12);border:2px solid var(--black);box-shadow:3px 3px 0 rgba(0,0,0,.35)}
+.tag{display:inline-block;background:var(--black);color:var(--amber);font-family:'Times New Roman',Times,Georgia,serif;font-style:italic;font-size:1rem;padding:2px 12px;border-radius:2px}
+.spot h4{font-family:'UnifrakturCook',serif;font-size:2.2rem;color:var(--burgundy);line-height:1.05;margin:6px 0;text-shadow:1px 1px 0 rgba(0,0,0,.25)}
+@media(max-width:640px){.spot{grid-template-columns:1fr}.sheet{padding:20px 12px 24px}.close{top:60px}}
+
+/* ---------- REALISTIC INSTRUMENT OBJECTS ---------- */
+.stickers{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;margin:16px 0}
+.sticker{
+  width:112px;text-align:center;background:transparent;border:none;padding:4px;
+  box-shadow:none;transform:rotate(var(--r,0deg));transition:.24s ease;cursor:default
+}
+.sticker:hover{transform:rotate(0) scale(1.13) translateY(-4px)}
+.sticker svg{
+  width:84px;height:112px;display:block;margin:0 auto;
+  filter:drop-shadow(4px 8px 6px rgba(0,0,0,.68))
+}
+.sticker span{
+  display:inline-block;margin-top:5px;padding:2px 9px;
+  background:rgba(247,235,210,.92);border:1px solid rgba(28,15,10,.6);
+  box-shadow:2px 2px 0 rgba(0,0,0,.5);
+  font-family:'Times New Roman',Times,Georgia,serif;font-weight:bold;font-size:.95rem;
+  color:var(--burgundy);line-height:1.15
+}
+.sticker.main span{background:#f2cf5b;color:var(--ink)}
+.sticker.main span::after{content:" ★"}
+
+.piano{display:flex;justify-content:center;margin:16px auto 4px;position:relative;height:110px;width:max-content;max-width:100%;
+  padding:8px 10px 0;background:var(--black);border:2px solid var(--black);box-shadow:4px 4px 0 rgba(0,0,0,.6)}
+.key{width:34px;height:102px;background:linear-gradient(180deg,#f5ebd6,#fffdf8 88%,#dfd1b4);border:1.5px solid var(--black);border-radius:0 0 3px 3px;cursor:pointer;transition:.1s;position:relative}
+.key:hover,.key.on{background:var(--amber);transform:translateY(3px)}
+.key.black{position:absolute;top:8px;width:22px;height:62px;background:linear-gradient(180deg,#2a2224,#0d0709 85%,#382c2f);border:1.5px solid #000;z-index:2;margin-left:-11px;box-shadow:2px 3px 3px rgba(0,0,0,.65)}
+.key.black:hover,.key.black.on{background:var(--wine)}
+
+/* ---------- record player ---------- */
+.deck{position:relative;width:310px;height:290px;margin:14px auto 8px;border-radius:4px;
+  border:4px solid var(--black);box-shadow:6px 6px 0 var(--black),inset 0 0 20px rgba(0,0,0,.55);
+  background:repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 2px,transparent 2px 6px),linear-gradient(135deg,#875222,#522d11)}
+.platter{position:absolute;left:22px;top:30px;width:226px;height:226px;border-radius:50%;background:#141414;box-shadow:0 0 0 4px #2b2b2b,0 0 0 6px #000}
+.vinyl{position:absolute;inset:5px;border-radius:50%;
+  background:
+    repeating-radial-gradient(circle,transparent 0 4px,rgba(255,255,255,.08) 4px 5px),
+    conic-gradient(from 0deg,#080808,#262626 12%,#080808 25%,#262626 37%,#080808 50%,#262626 62%,#080808 75%,#262626 87%,#080808);
+  display:flex;align-items:center;justify-content:center;animation:spin 3.2s linear infinite;animation-play-state:paused}
+.vinyl.playing{animation-play-state:running}
+@keyframes spin{to{transform:rotate(360deg)}}
+.label{width:84px;height:84px;border-radius:50%;overflow:hidden;position:relative;border:3px solid var(--black);
+  background:radial-gradient(circle,var(--amber),var(--wine));display:flex;align-items:center;justify-content:center;
+  font-family:'UnifrakturCook',serif;font-size:1.1rem;color:var(--cream);text-align:center;line-height:1}
+.label img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.label::after{content:"";position:absolute;width:11px;height:11px;border-radius:50%;background:#e9d9b4;border:2px solid #000;z-index:3}
+.pivot{position:absolute;right:20px;top:20px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,#ccc,#666);border:2px solid #000;z-index:4}
+.arm{position:absolute;left:266px;top:34px;width:8px;height:150px;background:linear-gradient(90deg,#ccc,#777);border:1px solid #000;
+  transform-origin:50% 0;transform:rotate(-6deg);transition:transform 1.2s ease;box-shadow:3px 3px 0 rgba(0,0,0,.65);z-index:3}
+.arm::after{content:"";position:absolute;bottom:-12px;left:-6px;width:18px;height:22px;background:#1a1a1a;border:1.5px solid #000}
+.deck.on .arm{transform:rotate(27deg)}
+.playbtn{display:block;margin:8px auto 4px;cursor:pointer;background:var(--wine);color:var(--cream);border:2.5px solid var(--black);
+  box-shadow:4px 4px 0 var(--black);padding:6px 26px;font-family:'Times New Roman',Times,Georgia,serif;font-weight:bold;font-size:1.1rem}
+.playbtn:hover{background:var(--burgundy);color:var(--amber)}
+.song{text-align:center;font-family:'Times New Roman',Times,Georgia,serif;font-style:italic;font-weight:bold;font-size:1.15rem;color:var(--burgundy)}
+
+/* ---------- activities & reflection ---------- */
+.slot{display:block;text-decoration:none;color:var(--brown);text-align:center;font-style:italic;font-weight:bold;
+  border:2px dashed var(--black);padding:24px 8px;background:rgba(255,255,255,.35);transition:.2s}
+.slot:hover{background:var(--amber);color:var(--black)}
+.write{min-height:360px;padding:12px 16px 12px 64px;font-family:'Times New Roman',Times,Georgia,serif;font-size:1.2rem;line-height:34px;color:var(--ink);
+  background:
+    radial-gradient(circle at 22px 17px,#0f0908 5px,#78684d 6px,transparent 7px) 0 0/44px 34px repeat-y,
+    linear-gradient(90deg,transparent 52px,rgba(140,25,25,.75) 52px 54px,transparent 54px),
+    repeating-linear-gradient(transparent 0 33px,rgba(60,20,30,.35) 33px 34px)}
+
+/* ---------- scrapbook extras ---------- */
+.parch::before,.box>.body::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:1;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3'/><feColorMatrix values='0 0 0 0 .25 0 0 0 0 .12 0 0 0 0 .05 0 0 0 .32 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.box>.body{position:relative}
+.parch::after{content:"";position:absolute;top:-10px;left:-14px;width:84px;height:24px;transform:rotate(-35deg);z-index:3;
+  background:repeating-linear-gradient(90deg,rgba(130,25,25,.92) 0 6px,rgba(240,225,195,.92) 6px 12px);border:1px solid rgba(0,0,0,.45);
+  clip-path:polygon(0 0,6% 20%,0 40%,6% 60%,0 80%,6% 100%,100% 100%,94% 80%,100% 60%,94% 40%,100% 20%,94% 0)}
+.parch+.parch::after{left:auto;right:-14px;transform:rotate(30deg);
+  background:repeating-linear-gradient(45deg,rgba(215,135,45,.92) 0 5px,rgba(245,225,185,.92) 5px 10px)}
+.sheet .box:nth-of-type(odd){transform:rotate(-.4deg)}
+.sheet .box:nth-of-type(even){transform:rotate(.4deg)}
+.photo{transform:rotate(-3deg)}
+
+/* ticket stub */
+.ticket{position:relative;max-width:440px;margin:6px auto 18px;padding:10px 30px;text-align:center;background:#deb352;color:var(--ink);
+  font-family:'Times New Roman',Times,Georgia,serif;font-weight:bold;font-size:1.15rem;line-height:1.25;transform:rotate(-1.5deg);box-shadow:4px 4px 0 #000;
+  border:2px solid var(--black);outline:2px dashed var(--black);outline-offset:-6px}
+.ticket small{display:block;font-weight:normal;font-style:italic;font-size:.95rem;letter-spacing:.03em;color:var(--brown);margin-top:2px}
+
+/* ================= REALISTIC CUT-OUT OBJECTS ================= */
+.cut-img, .cut-obj{
+  position:absolute;left:var(--x);top:var(--y);width:var(--w,94px);height:auto;z-index:6;
+  transform:rotate(var(--r,0deg));transition:transform .24s ease, filter .24s ease;
+  filter:drop-shadow(4px 8px 6px rgba(0,0,0,.78));
+  cursor:help;user-select:none;
+}
+.cut-img:hover, .cut-obj:hover{
+  transform:rotate(0deg) scale(1.12) translateY(-5px);z-index:12;
+  filter:drop-shadow(7px 14px 10px rgba(0,0,0,.86));
+}
+
+/* sharp zig-zag lace trim */
+.inner::before,.inner::after{content:"";position:absolute;left:-3px;right:-3px;height:12px;z-index:3;pointer-events:none;
+  background:linear-gradient(135deg,var(--cream) 50%,transparent 50%) 0 0/12px 12px repeat-x,
+             linear-gradient(225deg,var(--cream) 50%,transparent 50%) 0 0/12px 12px repeat-x}
+.inner::before{top:-3px}
+.inner::after{bottom:-3px;transform:scaleY(-1)}
+
+/* what's in my pockets */
+.pockets{padding-top:46px}
+.ribbonhead{position:absolute;top:-16px;left:50%;transform:translateX(-50%) rotate(-1.5deg);z-index:6;white-space:nowrap;
+  background:var(--burgundy);color:var(--cream);font-family:'UnifrakturCook',serif;font-size:1.5rem;padding:4px 40px;
+  border:2px solid var(--black);box-shadow:4px 4px 0 #000;text-shadow:2px 2px 0 #000;
+  clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%)}
+.pile{position:relative;height:285px;margin-top:6px}
+@media(max-width:640px){.pile{height:350px}.cut-obj,.cut-img{width:calc(var(--w,94px) * .72)}.ribbonhead{font-size:1.15rem;padding:4px 28px}}
+
+/* 88x31 pixel buttons */
+.buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:26px;padding:10px;background:rgba(15,9,8,.75);border:2px solid var(--cream)}
+.b88{width:88px;height:31px;display:flex;align-items:center;justify-content:center;font:700 11px/1 'Times New Roman',Times,Georgia,serif;letter-spacing:.04em;color:#fff;
+  background:linear-gradient(var(--a),var(--b));border:2px solid #000;box-shadow:2px 2px 0 rgba(255,255,255,.25) inset,2px 2px 0 #000;text-shadow:1px 1px 0 #000;transition:.15s}
+.b88:hover{transform:translateY(-3px);border-color:var(--amber)}
+</style>
+</head>
+<body>
+
+<!-- SHARED REALISTIC SVG DEFS (Woodgrains, Sunbursts, Silk Sheen, Dried Leaf Gradients, Brass & Chrome) -->
+<svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+  <defs>
+    <!-- Realistic Dried Autumn Maple / Oak Leaf Gradients -->
+    <linearGradient id="leafGrad1" x1="25%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#d88228"/>
+      <stop offset="42%" stop-color="#a83e16"/>
+      <stop offset="78%" stop-color="#69200c"/>
+      <stop offset="100%" stop-color="#3c1106"/>
+    </linearGradient>
+    <linearGradient id="leafGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c9933b"/>
+      <stop offset="50%" stop-color="#8b4214"/>
+      <stop offset="100%" stop-color="#481c08"/>
+    </linearGradient>
+    <!-- Crimson Satin Ribbon Gradient -->
+    <linearGradient id="satinGrad" x1="0%" y1="0%" x2="100%" y2="85%">
+      <stop offset="0%" stop-color="#9e1932"/>
+      <stop offset="28%" stop-color="#5c0a1a"/>
+      <stop offset="52%" stop-color="#ba2542"/>
+      <stop offset="76%" stop-color="#470613"/>
+      <stop offset="100%" stop-color="#7d1227"/>
+    </linearGradient>
+    <!-- Warm Koa / Mahogany Ukulele Wood -->
+    <radialGradient id="koaWood" cx="45%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#d47838"/>
+      <stop offset="55%" stop-color="#9c451b"/>
+      <stop offset="88%" stop-color="#5e230b"/>
+      <stop offset="100%" stop-color="#361104"/>
+    </radialGradient>
+    <!-- Acoustic Dreadnought Sunburst -->
+    <radialGradient id="sunburstWood" cx="50%" cy="55%" r="55%">
+      <stop offset="0%" stop-color="#f0a943"/>
+      <stop offset="48%" stop-color="#c4561c"/>
+      <stop offset="82%" stop-color="#52170a"/>
+      <stop offset="100%" stop-color="#1c0603"/>
+    </radialGradient>
+    <!-- Varnished Spruce Violin Wood -->
+    <radialGradient id="violinWood" cx="46%" cy="48%" r="58%">
+      <stop offset="0%" stop-color="#e38832"/>
+      <stop offset="55%" stop-color="#a64314"/>
+      <stop offset="90%" stop-color="#571d07"/>
+      <stop offset="100%" stop-color="#2e0c02"/>
+    </radialGradient>
+    <!-- Glossy Cherry Electric Bass -->
+    <linearGradient id="bassBody" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#8e182c"/>
+      <stop offset="45%" stop-color="#4a0915"/>
+      <stop offset="75%" stop-color="#6b1020"/>
+      <stop offset="100%" stop-color="#210308"/>
+    </linearGradient>
+    <!-- Aged Antique Brass Key -->
+    <linearGradient id="brassMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2d279"/>
+      <stop offset="35%" stop-color="#b5832c"/>
+      <stop offset="70%" stop-color="#6e4912"/>
+      <stop offset="100%" stop-color="#d4a446"/>
+    </linearGradient>
+    <!-- Brushed Silver / Chrome -->
+    <linearGradient id="chromeMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f4f6f8"/>
+      <stop offset="40%" stop-color="#9ca3ab"/>
+      <stop offset="70%" stop-color="#545a61"/>
+      <stop offset="100%" stop-color="#d8dde2"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- REALISTIC DRAPING FAIRY LIGHTS -->
+<div class="lights-wrap" aria-hidden="true">
+  <svg class="lights-wire" id="lights-wire" viewBox="0 0 1440 54" preserveAspectRatio="none"></svg>
+  <div class="lights" id="lights"></div>
+</div>
+
+<div class="frame">
+  <span class="sc t"></span><span class="sc b"></span><span class="sc l"></span><span class="sc r"></span>
+
+  <!-- REALISTIC CRIMSON SATIN BOW CUTOUT (top-left corner) -->
+  <svg class="ribbon-cut" viewBox="0 0 140 120" aria-hidden="true">
+    <!-- Trailing ribbon tails -->
+    <path d="M66 56 C44 74 28 96 14 112 L30 108 L36 118 C48 98 60 76 70 60 Z" fill="url(#satinGrad)" stroke="#24040a" stroke-width="1.2"/>
+    <path d="M74 56 C92 76 106 98 122 114 L106 109 L100 118 C88 98 78 76 70 60 Z" fill="url(#satinGrad)" stroke="#24040a" stroke-width="1.2"/>
+    <!-- Left & Right Bow Loops -->
+    <path d="M68 50 C42 20 8 24 14 50 C18 68 48 64 68 54 Z" fill="url(#satinGrad)" stroke="#24040a" stroke-width="1.4"/>
+    <path d="M72 50 C98 20 132 24 126 50 C122 68 92 64 72 54 Z" fill="url(#satinGrad)" stroke="#24040a" stroke-width="1.4"/>
+    <!-- Inner loop folds for 3D silk depth -->
+    <path d="M64 51 C44 34 24 38 26 49 C28 57 48 56 64 52 Z" fill="#2e040c" opacity=".65"/>
+    <path d="M76 51 C96 34 116 38 114 49 C112 57 92 56 76 52 Z" fill="#2e040c" opacity=".65"/>
+    <!-- Silk specular highlights -->
+    <path d="M24 34 Q44 26 60 44" fill="none" stroke="rgba(255,210,220,.45)" stroke-width="2" stroke-linecap="round"/>
+    <path d="M116 34 Q96 26 80 44" fill="none" stroke="rgba(255,210,220,.45)" stroke-width="2" stroke-linecap="round"/>
+    <!-- Center gathered knot -->
+    <rect x="61" y="42" width="18" height="17" rx="5" fill="url(#satinGrad)" stroke="#24040a" stroke-width="1.4"/>
+    <path d="M65 44 V57 M74 44 V57" stroke="#24040a" stroke-width="1" opacity=".6"/>
+  </svg>
+
+  <!-- REALISTIC DRIED PRESSED LEAF CUTOUT (top-right corner) -->
+  <svg class="leaf-corner" viewBox="0 0 120 130" aria-hidden="true">
+    <!-- Woody stem -->
+    <path d="M58 92 Q54 112 46 125" fill="none" stroke="#3b1808" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- Realistic serrated autumn leaf body -->
+    <path d="M58 94 C36 92 18 82 14 66 C22 65 24 61 18 55 C28 52 30 47 24 40 C36 37 40 30 38 20 C48 22 54 16 58 6 C63 16 69 22 79 20 C77 30 81 37 93 40 C87 47 89 52 99 55 C93 61 95 65 103 66 C99 82 81 92 58 94 Z"
+          fill="url(#leafGrad1)" stroke="#2b0d04" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- Central midrib & delicate branching veins -->
+    <path d="M58 94 Q59 50 58 10" fill="none" stroke="#361205" stroke-width="1.8" stroke-linecap="round"/>
+    <g fill="none" stroke="#3e1607" stroke-width="1.1" stroke-linecap="round" opacity=".8">
+      <path d="M58 78 Q38 74 20 66"/>
+      <path d="M58 76 Q78 73 96 66"/>
+      <path d="M58 60 Q40 54 24 43"/>
+      <path d="M58 58 Q77 53 93 43"/>
+      <path d="M58 40 Q46 33 40 23"/>
+      <path d="M58 38 Q71 32 77 23"/>
+    </g>
+    <!-- Dry parchment highlight -->
+    <path d="M46 26 Q54 45 45 75" fill="none" stroke="rgba(255,215,150,.22)" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+
+  <div class="inner">
+
+    <header class="banner">
+      <!-- Small pressed botanical leaf on left of banner -->
+      <svg class="cut-obj" style="left:2.5%;top:12%;--w:58px;--r:-22deg;pointer-events:none" viewBox="0 0 100 120" aria-hidden="true">
+        <path d="M50 96 Q48 110 42 118" fill="none" stroke="#3b1808" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M50 96 C24 88 14 58 28 32 C36 18 46 10 50 6 C54 10 64 18 72 32 C86 58 76 88 50 96 Z" fill="url(#leafGrad2)" stroke="#2a0d04" stroke-width="1.4"/>
+        <path d="M50 95 V12 M50 76 L30 62 M50 60 L70 46 M50 44 L34 32 M50 30 L64 20" fill="none" stroke="#381406" stroke-width="1.1"/>
+      </svg>
+
+      <!-- Small satin ribbon bow on right of banner -->
+      <svg class="cut-obj" style="right:2.5%;top:8%;--w:68px;--r:16deg;pointer-events:none" viewBox="0 0 140 120" aria-hidden="true">
+        <path d="M66 56 C44 74 28 96 14 112 L30 108 L36 118 C48 98 60 76 70 60 Z" fill="url(#satinGrad)" stroke="#24040a" stroke-width="1.2"/>
+        <path d="M74 56 C92 76 106 98 122 114 L106 109 L100 118 C88 98 78 76 70 60 Z" fill="url(#satinGrad)" stroke="#24040a" stroke-width="1.2"/>
+        <path d="M68 50 C42 20 8 24 14 50 C18 68 48 64 68 54 Z" fill="url(#satinGrad)" stroke="#24040a" stroke-width="1.4"/>
+        <path d="M72 50 C98 20 132 24 126 50 C122 68 92 64 72 54 Z" fill="url(#satinGrad)" stroke="#24040a" stroke-width="1.4"/>
+        <rect x="61" y="42" width="18" height="17" rx="5" fill="url(#satinGrad)" stroke="#24040a" stroke-width="1.4"/>
+      </svg>
+
+      <h1>Leah's Corner</h1>
+    </header>
+
+    <nav class="nav">
+      <button data-open="d1">Education &amp; Experiences</button>
+      <button data-open="d2">Get to Know Me</button>
+      <button data-open="d3">My Activities</button>
+      <button data-open="d4">Reflection</button>
+    </nav>
+
+    <!-- ===== PERSONAL INFO ===== -->
+    <section class="parch me">
+      <div class="photo">
+        <img data-img="images/leah" alt="">
+        <!-- Realistic pressed fern/maple sprig placeholder when leah.jpg is not yet added -->
+        <svg class="placeholder-botanical" viewBox="0 0 120 130" aria-hidden="true">
+          <path d="M58 92 Q54 112 46 125" fill="none" stroke="#3b1808" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M58 94 C36 92 18 82 14 66 C22 65 24 61 18 55 C28 52 30 47 24 40 C36 37 40 30 38 20 C48 22 54 16 58 6 C63 16 69 22 79 20 C77 30 81 37 93 40 C87 47 89 52 99 55 C93 61 95 65 103 66 C99 82 81 92 58 94 Z"
+                fill="url(#leafGrad1)" stroke="#2b0d04" stroke-width="1.5"/>
+          <path d="M58 94 Q59 50 58 10 M58 78 Q38 74 20 66 M58 76 Q78 73 96 66 M58 60 Q40 54 24 43 M58 58 Q77 53 93 43 M58 40 Q46 33 40 23 M58 38 Q71 32 77 23" fill="none" stroke="#361205" stroke-width="1.3"/>
+        </svg>
+      </div>
+      <div>
+        <h2>Leah Lauryn U. Ladringan</h2>
+        <div class="course">Bachelor of Science in Medical Laboratory Science</div>
+        <ul class="facts">
+          <li><b>Address</b> Purok 1, Balaybay Resettlement, Castillejos, Zambales, Philippines</li>
+          <li><b>Email</b> <a href="mailto:ll.ladringan1048@tmtc.edu.ph">ll.ladringan1048@tmtc.edu.ph</a></li>
+          <li><b>Phone</b> 0906-346-1006</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== WELCOME MESSAGE ===== -->
+    <section class="parch">
+      <p class="welcome">Hello, and welcome to my portfolio! I hope you get to see me through the lens of this website that I have so carefully curated. Take your time, wander through the doors below, and enjoy your stay.
+        <span class="sig">~ Leah</span></p>
+    </section>
+
+    <!-- ===== WHAT'S IN MY POCKETS (Realistic Physical Objects) ===== -->
+    <section class="parch pockets">
+      <div class="ribbonhead">What's in my pockets?</div>
+      <div class="pile">
+
+        <!-- 1. Realistic Soprano Ukulele -->
+        <svg class="cut-obj" title="ukulele" style="left:1.5%;top:14%;--w:98px;--r:-17deg" viewBox="0 0 90 175">
+          <!-- Tuning pegs -->
+          <g fill="#e8dcc4" stroke="#261208" stroke-width="1">
+            <rect x="31" y="7" width="5" height="3.5" rx="1"/><rect x="31" y="14" width="5" height="3.5" rx="1"/>
+            <rect x="54" y="7" width="5" height="3.5" rx="1"/><rect x="54" y="14" width="5" height="3.5" rx="1"/>
+          </g>
+          <!-- Slotted Headstock -->
+          <path d="M36 4 H54 L52 24 H38 Z" fill="#4a210d" stroke="#1f0b04" stroke-width="1.5"/>
+          <!-- Rosewood Fretboard with Metal Frets & Pearl Dots -->
+          <rect x="40" y="24" width="10" height="66" fill="#2c1308" stroke="#1a0903" stroke-width="1.2"/>
+          <g stroke="#c7b293" stroke-width=".9">
+            <line x1="40" y1="32" x2="50" y2="32"/><line x1="40" y1="40" x2="50" y2="40"/><line x1="40" y1="48" x2="50" y2="48"/>
+            <line x1="40" y1="56" x2="50" y2="56"/><line x1="40" y1="64" x2="50" y2="64"/><line x1="40" y1="72" x2="50" y2="72"/>
+          </g>
+          <circle cx="45" cy="44" r="1.2" fill="#f5ebd6"/><circle cx="45" cy="60" r="1.2" fill="#f5ebd6"/>
+          <!-- Figure-8 Koa Wood Body -->
+          <path d="M45 78 C21 78 17 104 29 114 C11 126 16 164 45 164 C74 164 79 126 61 114 C73 104 69 78 45 78 Z"
+                fill="url(#koaWood)" stroke="#240c03" stroke-width="2"/>
+          <!-- Subtle woodgrain & body highlight -->
+          <path d="M26 95 Q22 106 31 114 Q18 128 24 148" fill="none" stroke="rgba(255,215,170,.24)" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Soundhole with Abalone Rosette & Deep Interior Shadow -->
+          <circle cx="45" cy="118" r="13" fill="none" stroke="#e3b86b" stroke-width="1.8" stroke-dasharray="2 1.5"/>
+          <circle cx="45" cy="118" r="10.5" fill="#140703" stroke="#2c1106" stroke-width="1.2"/>
+          <!-- Rosewood Tie-Bar Bridge & Bone Saddle -->
+          <rect x="33" y="141" width="24" height="6" rx="1.5" fill="#2b1207" stroke="#140602" stroke-width="1"/>
+          <line x1="35" y1="143" x2="55" y2="143" stroke="#f7eedc" stroke-width="1.5"/>
+          <!-- 4 Aquila Nylgut Strings -->
+          <g stroke="#f5eedc" stroke-width=".75" opacity=".9">
+            <line x1="41.5" y1="22" x2="40" y2="143"/><line x1="43.8" y1="22" x2="43.2" y2="143"/>
+            <line x1="46.2" y1="22" x2="46.8" y2="143"/><line x1="48.5" y1="22" x2="50" y2="143"/>
+          </g>
+        </svg>
+
+        <!-- 2. Realistic Yarn Ball & Bamboo Crochet Hook -->
+        <svg class="cut-obj" title="yarn & bamboo crochet hook" style="left:15%;top:5%;--w:88px;--r:12deg" viewBox="0 0 110 110">
+          <!-- Bamboo Crochet Hook with carved throat -->
+          <path d="M12 96 L88 18 C92 14 96 17 92 22 L89 24 L91 26 L16 100 Z" fill="#d49e54" stroke="#4a2e10" stroke-width="1.5"/>
+          <line x1="20" y1="90" x2="82" y2="27" stroke="rgba(255,240,200,.45)" stroke-width="1.5"/>
+          <!-- Textured Burgundy Wool Yarn Ball -->
+          <circle cx="56" cy="58" r="34" fill="#6b1426" stroke="#29050d" stroke-width="2"/>
+          <circle cx="48" cy="48" r="24" fill="radial-gradient(circle,#9c2840,transparent)" opacity=".45"/>
+          <g fill="none" stroke-linecap="round">
+            <path d="M26 46 Q56 26 86 48" stroke="#99243c" stroke-width="3.2"/>
+            <path d="M24 58 Q56 38 88 60" stroke="#4d0b19" stroke-width="2.8"/>
+            <path d="M28 70 Q56 52 84 72" stroke="#a82d46" stroke-width="3"/>
+            <path d="M40 26 Q66 56 46 88" stroke="#851c32" stroke-width="3.2"/>
+            <path d="M56 25 Q78 56 60 89" stroke="#450916" stroke-width="2.6"/>
+            <path d="M33 34 Q68 38 78 76" stroke="#b0354e" stroke-width="2.2"/>
+          </g>
+          <!-- Trailing yarn strand -->
+          <path d="M78 82 C92 88 96 98 82 102 C72 104 68 96 76 93" fill="none" stroke="#7d192e" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+
+        <!-- 3. Realistic Antique Ornate Brass Skeleton Key -->
+        <svg class="cut-obj" title="antique skeleton key" style="left:27%;top:22%;--w:96px;--r:-28deg" viewBox="0 0 130 65">
+          <!-- Ornate Clover Bow -->
+          <path d="M28 14 C16 14 10 22 14 32 C10 42 16 50 28 50 C36 50 42 44 43 36 H108 L114 32 L108 28 H43 C42 20 36 14 28 14 Z"
+                fill="url(#brassMetal)" stroke="#382208" stroke-width="1.6"/>
+          <circle cx="24" cy="24" r="5" fill="#dfcba3" stroke="#382208" stroke-width="1.3"/>
+          <circle cx="24" cy="40" r="5" fill="#dfcba3" stroke="#382208" stroke-width="1.3"/>
+          <circle cx="34" cy="32" r="4.5" fill="#dfcba3" stroke="#382208" stroke-width="1.3"/>
+          <!-- Collar rings -->
+          <rect x="46" y="25" width="4" height="14" rx="1.5" fill="url(#brassMetal)" stroke="#382208" stroke-width="1.2"/>
+          <rect x="52" y="26" width="3" height="12" rx="1" fill="url(#brassMetal)" stroke="#382208" stroke-width="1.2"/>
+          <!-- Key Bit / Teeth -->
+          <path d="M88 35 V50 H95 V43 H99 V50 H106 V35 Z" fill="url(#brassMetal)" stroke="#382208" stroke-width="1.5"/>
+          <!-- Specular metallic glint -->
+          <line x1="56" y1="30" x2="106" y2="30" stroke="rgba(255,250,220,.65)" stroke-width="1.3"/>
+        </svg>
+
+        <!-- 4. Realistic 12" Vinyl Record with Micro-grooves & Reflection -->
+        <svg class="cut-obj" title="MCR vinyl record" style="left:40%;top:6%;--w:110px;--r:14deg" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="55" fill="#111010" stroke="#050505" stroke-width="2"/>
+          <!-- Light reflection wedge across vinyl grooves -->
+          <path d="M60 60 L22 20 A55 55 0 0 1 52 6 Z" fill="rgba(255,255,255,.12)"/>
+          <path d="M60 60 L98 100 A55 55 0 0 1 68 114 Z" fill="rgba(255,255,255,.10)"/>
+          <!-- Concentric vinyl grooves -->
+          <g fill="none" stroke="#2b2828" stroke-width=".9">
+            <circle cx="60" cy="60" r="49"/><circle cx="60" cy="60" r="44"/><circle cx="60" cy="60" r="39"/>
+            <circle cx="60" cy="60" r="34"/><circle cx="60" cy="60" r="29"/><circle cx="60" cy="60" r="24"/>
+          </g>
+          <!-- Center Paper Record Label -->
+          <circle cx="60" cy="60" r="19" fill="#7d182b" stroke="#0a0505" stroke-width="1.5"/>
+          <circle cx="60" cy="60" r="16" fill="none" stroke="#d9a443" stroke-width=".8" stroke-dasharray="2 1"/>
+          <text x="60" y="51" font-family="serif" font-size="5.5" font-weight="bold" fill="#f7ebd2" text-anchor="middle">THREE CHEERS</text>
+          <text x="60" y="72" font-family="serif" font-size="5" fill="#ffd98e" text-anchor="middle">SIDE A · 33 RPM</text>
+          <!-- Spindle Hole -->
+          <circle cx="60" cy="60" r="3.5" fill="#e6d3ad" stroke="#000" stroke-width="1"/>
+        </svg>
+
+        <!-- 5. Realistic Y2K Silver Flip Phone -->
+        <svg class="cut-obj" title="silver flip phone" style="left:53%;top:32%;--w:84px;--r:-12deg" viewBox="0 0 84 150">
+          <!-- Stub Antenna -->
+          <rect x="63" y="6" width="6" height="22" rx="2.5" fill="#232528" stroke="#0c0d0e" stroke-width="1.3"/>
+          <!-- Upper Clam Shell -->
+          <rect x="17" y="22" width="46" height="56" rx="9" fill="url(#chromeMetal)" stroke="#232629" stroke-width="2"/>
+          <!-- Glossy LCD Bezel & Backlit Blue Screen -->
+          <rect x="22" y="28" width="36" height="42" rx="4" fill="#14181f" stroke="#3c424d" stroke-width="1.2"/>
+          <rect x="25" y="32" width="30" height="32" rx="2" fill="#4f86b8"/>
+          <text x="40" y="46" font-family="monospace" font-size="6.5" font-weight="bold" fill="#0d1e30" text-anchor="middle">11:11 PM</text>
+          <text x="40" y="56" font-family="monospace" font-size="5.5" fill="#0d1e30" text-anchor="middle">1 NEW MSG</text>
+          <!-- Hinge Barrel -->
+          <rect x="15" y="75" width="50" height="6" rx="3" fill="#5e646c" stroke="#1f2226" stroke-width="1.4"/>
+          <!-- Lower Keypad Shell -->
+          <rect x="17" y="80" width="46" height="62" rx="9" fill="url(#chromeMetal)" stroke="#232629" stroke-width="2"/>
+          <!-- Silver Navigation D-Pad -->
+          <circle cx="40" cy="94" r="7.5" fill="#d0d5dc" stroke="#363a40" stroke-width="1.4"/>
+          <circle cx="40" cy="94" r="3.5" fill="#707780"/>
+          <!-- Tactile Number Buttons -->
+          <g fill="#e4e8ed" stroke="#454a52" stroke-width=".9">
+            <rect x="23" y="105" width="9" height="5.5" rx="1.5"/><rect x="35.5" y="105" width="9" height="5.5" rx="1.5"/><rect x="48" y="105" width="9" height="5.5" rx="1.5"/>
+            <rect x="23" y="113" width="9" height="5.5" rx="1.5"/><rect x="35.5" y="113" width="9" height="5.5" rx="1.5"/><rect x="48" y="113" width="9" height="5.5" rx="1.5"/>
+            <rect x="23" y="121" width="9" height="5.5" rx="1.5"/><rect x="35.5" y="121" width="9" height="5.5" rx="1.5"/><rect x="48" y="121" width="9" height="5.5" rx="1.5"/>
+            <rect x="23" y="129" width="9" height="5.5" rx="1.5"/><rect x="35.5" y="129" width="9" height="5.5" rx="1.5"/><rect x="48" y="129" width="9" height="5.5" rx="1.5"/>
+          </g>
+        </svg>
+
+        <!-- 6. Realistic Gold-Tooled Leather Hardcover Book -->
+        <svg class="cut-obj" title="leather sketchbook & novel" style="left:64%;top:5%;--w:104px;--r:9deg" viewBox="0 0 115 138">
+          <!-- Cream Deckle Page Edges -->
+          <path d="M22 14 H95 V122 H22 Z" fill="#efe2c6" stroke="#3b2614" stroke-width="1.5"/>
+          <line x1="92" y1="16" x2="92" y2="120" stroke="#cbb68e" stroke-width="1.2"/>
+          <line x1="89" y1="16" x2="89" y2="120" stroke="#cbb68e" stroke-width="1.2"/>
+          <!-- Oxblood Leather Cover -->
+          <rect x="16" y="12" width="74" height="112" rx="4" fill="#4f141f" stroke="#1c050a" stroke-width="2"/>
+          <!-- Raised Spine Hubs -->
+          <rect x="23" y="12" width="4" height="112" fill="#2c0910"/>
+          <g fill="#6b1e2c" stroke="#24070d" stroke-width="1">
+            <rect x="16" y="28" width="9" height="4"/><rect x="16" y="54" width="9" height="4"/>
+            <rect x="16" y="80" width="9" height="4"/><rect x="16" y="104" width="9" height="4"/>
+          </g>
+          <!-- Gold Foil Filigree Frame -->
+          <rect x="32" y="22" width="50" height="92" fill="none" stroke="#d4a348" stroke-width="1.6"/>
+          <rect x="35" y="25" width="44" height="86" fill="none" stroke="#d4a348" stroke-width=".7"/>
+          <circle cx="57" cy="68" r="10" fill="none" stroke="#d4a348" stroke-width="1.2"/>
+          <!-- Silk Ribbon Bookmark -->
+          <path d="M78 124 V135 L73 130 L68 135 V124 Z" fill="#c9953c" stroke="#382208" stroke-width="1"/>
+        </svg>
+
+        <!-- 7. Realistic Glass Lab Test Tube with Cork & Crimson Reagent -->
+        <svg class="cut-obj" title="MLS laboratory test tube" style="left:75.5%;top:40%;--w:66px;--r:22deg" viewBox="0 0 64 150">
+          <!-- Natural Cork Stopper -->
+          <path d="M21 8 H43 L41 25 H23 Z" fill="#b8844c" stroke="#472c12" stroke-width="1.5"/>
+          <circle cx="28" cy="14" r="1" fill="#6b441e"/><circle cx="36" cy="19" r="1.2" fill="#6b441e"/>
+          <!-- Flared Glass Rim -->
+          <rect x="16" y="23" width="32" height="4" rx="2" fill="rgba(235,248,252,.85)" stroke="#3b545e" stroke-width="1.3"/>
+          <!-- Borosilicate Glass Tube -->
+          <path d="M19 27 H45 V122 A13 13 0 0 1 19 122 Z" fill="rgba(218,240,246,.42)" stroke="#3b545e" stroke-width="1.6"/>
+          <!-- Liquid Reagent with Meniscus -->
+          <path d="M20.5 74 Q32.5 78 43.5 74 V122 A11.5 11.5 0 0 1 20.5 122 Z" fill="#8e182e"/>
+          <ellipse cx="32" cy="74" rx="11.5" ry="2.2" fill="#ba2944"/>
+          <!-- Measurement Tick Marks -->
+          <g stroke="#293d45" stroke-width="1.1">
+            <line x1="36" y1="45" x2="43" y2="45"/><line x1="38" y1="55" x2="43" y2="55"/>
+            <line x1="36" y1="65" x2="43" y2="65"/><line x1="38" y1="85" x2="43" y2="85"/>
+            <line x1="36" y1="95" x2="43" y2="95"/><line x1="38" y1="105" x2="43" y2="105"/>
+          </g>
+          <!-- Specular Glass Highlight -->
+          <line x1="23" y1="30" x2="23" y2="118" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity=".78"/>
+        </svg>
+
+        <!-- 8. Realistic Clinical Stethoscope -->
+        <svg class="cut-obj" title="stethoscope" style="left:81%;top:6%;--w:102px;--r:-9deg" viewBox="0 0 115 138">
+          <!-- White Soft Ear Tips -->
+          <ellipse cx="30" cy="14" rx="4.5" ry="3.5" fill="#f5f0e6" stroke="#222" stroke-width="1.3"/>
+          <ellipse cx="64" cy="14" rx="4.5" ry="3.5" fill="#f5f0e6" stroke="#222" stroke-width="1.3"/>
+          <!-- Chrome Binaural Tubes -->
+          <path d="M30 17 V38 M64 17 V38" stroke="url(#chromeMetal)" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M38 34 Q47 38 56 34" fill="none" stroke="#7d848c" stroke-width="2.5"/>
+          <!-- Matte Black Acoustic Tubing -->
+          <path d="M30 37 C30 62 64 62 64 37" fill="none" stroke="#1c1c1e" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M47 57 V98 C47 120 88 120 88 94 V82" fill="none" stroke="#1c1c1e" stroke-width="6" stroke-linecap="round"/>
+          <path d="M47 57 V98 C47 120 88 120 88 94 V82" fill="none" stroke="#48484d" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Dual-head Stainless Steel Chestpiece -->
+          <circle cx="88" cy="76" r="14" fill="url(#chromeMetal)" stroke="#232629" stroke-width="2"/>
+          <circle cx="88" cy="76" r="10.5" fill="#e8ecef" stroke="#5e646c" stroke-width="1.2"/>
+          <circle cx="88" cy="76" r="3.5" fill="#707780"/>
+        </svg>
+
+        <!-- 9. Realistic Pressed Autumn Leaf -->
+        <svg class="cut-obj" title="pressed autumn leaf" style="left:10%;top:55%;--w:86px;--r:-12deg" viewBox="0 0 120 130">
+          <path d="M58 92 Q54 112 46 125" fill="none" stroke="#3b1808" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M58 94 C36 92 18 82 14 66 C22 65 24 61 18 55 C28 52 30 47 24 40 C36 37 40 30 38 20 C48 22 54 16 58 6 C63 16 69 22 79 20 C77 30 81 37 93 40 C87 47 89 52 99 55 C93 61 95 65 103 66 C99 82 81 92 58 94 Z"
+                fill="url(#leafGrad1)" stroke="#2b0d04" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M58 94 Q59 50 58 10 M58 78 Q38 74 20 66 M58 76 Q78 73 96 66 M58 60 Q40 54 24 43 M58 58 Q77 53 93 43 M58 40 Q46 33 40 23 M58 38 Q71 32 77 23" fill="none" stroke="#361205" stroke-width="1.2"/>
+        </svg>
+
+        <!-- 10. Realistic Melted Beeswax Taper Candle in Brass Holder -->
+        <svg class="cut-obj" title="melted beeswax candle" style="left:36%;top:45%;--w:64px;--r:5deg" viewBox="0 0 70 155">
+          <!-- Warm Candlelight Halo -->
+          <circle cx="35" cy="24" r="20" fill="rgba(255,210,115,.35)"/>
+          <!-- Teardrop Flame -->
+          <path d="M35 8 C28 20 28 31 35 34 C42 31 42 20 35 8 Z" fill="#ff9e22"/>
+          <path d="M35 15 C31 22 31 29 35 32 C39 29 39 22 35 15 Z" fill="#fffbe6"/>
+          <!-- Charred Wick -->
+          <line x1="35" y1="32" x2="35" y2="39" stroke="#1c110a" stroke-width="2"/>
+          <!-- Dripping Beeswax Taper -->
+          <path d="M25 39 H45 V125 H25 Z" fill="linear-gradient(90deg,#d9b46c,#f7e5b7,#b88c42)" stroke="#473114" stroke-width="1.5"/>
+          <rect x="25" y="39" width="20" height="86" fill="#edd398" stroke="#473114" stroke-width="1.5"/>
+          <!-- Organic Wax Drips -->
+          <path d="M25 39 C23 52 24 68 26 68 C28 68 27 54 29 45 C31 58 30 78 33 78 C35 78 34 55 37 44 C39 54 40 64 42 64 C44 64 43 48 45 39 Z"
+                fill="#faf0d4" stroke="#694b21" stroke-width="1"/>
+          <!-- Antique Brass Chamberstick Saucer -->
+          <ellipse cx="35" cy="134" rx="26" ry="7" fill="url(#brassMetal)" stroke="#382208" stroke-width="1.5"/>
+          <rect x="23" y="123" width="24" height="10" rx="2" fill="url(#brassMetal)" stroke="#382208" stroke-width="1.4"/>
+          <path d="M56 132 C65 130 65 121 57 121" fill="none" stroke="#9e6f24" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+
+        <!-- 11. Realistic Burgundy Satin Bow -->
+        <svg class="cut-obj" title="burgundy satin ribbon" style="left:86%;top:54%;--w:88px;--r:14deg" viewBox="0 0 140 120">
+          <path d="M66 56 C44 74 28 96 14 112 L30 108 L36 118 C48 98 60 76 70 60 Z" fill="url(#satinGrad)" stroke="#24040a" stroke-width="1.2"/>
+          <path d="M74 56 C92 76 106 98 122 114 L106 109 L100 118 C88 98 78 76 70 60 Z" fill="url(#satinGrad)" stroke="#24040a" stroke-width="1.2"/>
+          <path d="M68 50 C42 20 8 24 14 50 C18 68 48 64 68 54 Z" fill="url(#satinGrad)" stroke="#24040a" stroke-width="1.4"/>
+          <path d="M72 50 C98 20 132 24 126 50 C122 68 92 64 72 54 Z" fill="url(#satinGrad)" stroke="#24040a" stroke-width="1.4"/>
+          <rect x="61" y="42" width="18" height="17" rx="5" fill="url(#satinGrad)" stroke="#24040a" stroke-width="1.4"/>
+        </svg>
+
+      </div>
+    </section>
+
+    <!-- ===== THE FOUR DOORS ===== -->
+    <div class="doors">
+      <button class="door" data-open="d1">
+        <svg class="ic" viewBox="0 0 120 130" aria-hidden="true">
+          <path d="M58 92 Q54 112 46 125" fill="none" stroke="#3b1808" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M58 94 C36 92 18 82 14 66 C22 65 24 61 18 55 C28 52 30 47 24 40 C36 37 40 30 38 20 C48 22 54 16 58 6 C63 16 69 22 79 20 C77 30 81 37 93 40 C87 47 89 52 99 55 C93 61 95 65 103 66 C99 82 81 92 58 94 Z"
+                fill="url(#leafGrad1)" stroke="#2b0d04" stroke-width="1.5"/>
+          <path d="M58 94 Q59 50 58 10 M58 78 Q38 74 20 66 M58 76 Q78 73 96 66 M58 60 Q40 54 24 43 M58 58 Q77 53 93 43" fill="none" stroke="#361205" stroke-width="1.3"/>
+        </svg>
+        Education, Experiences &amp; Achievements<small>where I've been</small>
+      </button>
+
+      <button class="door" data-open="d2">
+        <svg class="ic" viewBox="0 0 140 120" aria-hidden="true">
+          <path d="M66 56 C44 74 28 96 14 112 L30 108 L36 118 C48 98 60 76 70 60 Z" fill="url(#satinGrad)" stroke="#24040a" stroke-width="1.2"/>
+          <path d="M74 56 C92 76 106 98 122 114 L106 109 L100 118 C88 98 78 76 70 60 Z" fill="url(#satinGrad)" stroke="#24040a" stroke-width="1.2"/>
+          <path d="M68 50 C42 20 8 24 14 50 C18 68 48 64 68 54 Z" fill="url(#satinGrad)" stroke="#24040a" stroke-width="1.4"/>
+          <path d="M72 50 C98 20 132 24 126 50 C122 68 92 64 72 54 Z" fill="url(#satinGrad)" stroke="#24040a" stroke-width="1.4"/>
+          <rect x="61" y="42" width="18" height="17" rx="5" fill="url(#satinGrad)" stroke="#24040a" stroke-width="1.4"/>
+        </svg>
+        Hobbies &amp; Interests<small>get to know me!</small>
+      </button>
+
+      <button class="door" data-open="d3">
+        <svg class="ic" viewBox="0 0 70 155" aria-hidden="true">
+          <path d="M35 8 C28 20 28 31 35 34 C42 31 42 20 35 8 Z" fill="#ff9e22"/>
+          <path d="M35 15 C31 22 31 29 35 32 C39 29 39 22 35 15 Z" fill="#fffbe6"/>
+          <line x1="35" y1="32" x2="35" y2="39" stroke="#1c110a" stroke-width="2"/>
+          <rect x="25" y="39" width="20" height="86" fill="#edd398" stroke="#473114" stroke-width="1.5"/>
+          <path d="M25 39 C23 52 24 68 26 68 C28 68 27 54 29 45 C31 58 30 78 33 78 C35 78 34 55 37 44 C39 54 40 64 42 64 C44 64 43 48 45 39 Z" fill="#faf0d4"/>
+          <ellipse cx="35" cy="134" rx="26" ry="7" fill="url(#brassMetal)" stroke="#382208" stroke-width="1.5"/>
+          <rect x="23" y="123" width="24" height="10" rx="2" fill="url(#brassMetal)" stroke="#382208" stroke-width="1.4"/>
+        </svg>
+        My Activities<small>prelim · midterm · finals</small>
+      </button>
+
+      <button class="door" data-open="d4">
+        <svg class="ic" viewBox="0 0 130 65" aria-hidden="true">
+          <path d="M28 14 C16 14 10 22 14 32 C10 42 16 50 28 50 C36 50 42 44 43 36 H108 L114 32 L108 28 H43 C42 20 36 14 28 14 Z"
+                fill="url(#brassMetal)" stroke="#382208" stroke-width="1.6"/>
+          <circle cx="24" cy="24" r="5" fill="#1f060c" stroke="#382208" stroke-width="1.3"/>
+          <circle cx="24" cy="40" r="5" fill="#1f060c" stroke="#382208" stroke-width="1.3"/>
+          <circle cx="34" cy="32" r="4.5" fill="#1f060c" stroke="#382208" stroke-width="1.3"/>
+          <path d="M88 35 V50 H95 V43 H99 V50 H106 V35 Z" fill="url(#brassMetal)" stroke="#382208" stroke-width="1.5"/>
+        </svg>
+        Reflection<small>looking back</small>
+      </button>
+    </div>
+
+<!-- ===================== DOMAIN 1 ===================== -->
+<div class="panel" id="d1">
+  <button class="close" aria-label="Close">✕</button>
+  <div class="sheet">
+    <span class="sc t"></span>
+    <div class="title">
+      <h2>Education, Experiences &amp; Achievements</h2><p>the path so far</p>
+    </div>
+
+    <div class="box"><h3>♦ Education</h3><div class="body">
+      <div class="entry"><b>The Manila Times College of Subic</b><span class="when">Bachelor of Science in Medical Laboratory Science</span>
+        Expected graduation: June 2028 · GPA: 94</div>
+      <div class="entry"><b>Castillejos National High School (CNHS)</b><span class="when">S.Y. 2023 – 2024</span>High Honors</div>
+      <div class="entry"><b>Precious Heritage School of Zambales (PHSZ)</b><span class="when">S.Y. 2022 – 2023</span>Valedictorian</div>
+      <div class="entry"><b>To God Be The Glory Christian Academy</b><span class="when">S.Y. 2021 – 2022</span>High Honors</div>
+    </div></div>
+
+    <div class="box"><h3>♦ Experience</h3><div class="body">
+      <div class="entry"><b>Work Immersion Intern</b> <span class="badge">healthcare</span>
+        <span class="when">Castillejos Rural Health Unit · February 10 – 21, 2025</span>
+        Developed strong interpersonal and administrative skills by assisting a high number of patients and managing records in a professional healthcare environment.</div>
+    </div></div>
+
+    <div class="box"><h3>♦ Achievements &amp; Honors</h3><div class="body">
+      <ul>
+        <li><b>Dean's Lister</b>, The Manila Times College of Subic · 1st Semester, S.Y. 2025 – 2026</li>
+        <li><b>High Honors</b>, Castillejos National High School · S.Y. 2023 – 2024</li>
+        <li><b>Valedictorian</b>, Precious Heritage School of Zambales · S.Y. 2022 – 2023</li>
+        <li><b>3rd Place</b>, Quipper North Central Luzon Regional Poster Slogan Contest (PHSZ) · November 29, 2022</li>
+        <li><b>High Honors</b>, To God Be The Glory Christian Academy · S.Y. 2021 – 2022</li>
+      </ul>
+    </div></div>
+
+    <div class="box"><h3>♦ Training &amp; Activities</h3><div class="body">
+      <div class="entry"><b>Basic Life Support Training</b><span class="when">ZMMG COOP Hospital · November 8, 2025</span>
+        Completed comprehensive training in Cardiopulmonary Resuscitation (CPR), rescue breathing, and emergency response protocols.</div>
+      <div class="entry"><b>Treasurer (Club Officer)</b>, Theatre Guild, CNHS<span class="when">August 2024 – May 2025</span>
+        Managed financial records, tracked expenses, and ensured accurate financial reporting for all organization activities.</div>
+      <div class="entry"><b>Emergency Response Team Member</b>, CNHS<span class="when">August 2024 – May 2025</span>
+        Served as a first responder for campus events, providing medical assistance and maintaining calm communication during emergencies, working with a team to uphold safety protocols.</div>
+      <div class="entry"><b>Technical Director</b>, Ang Kastillyo: Filipino Radio Broadcasting, CNHS<span class="when">March 2024 – December 2024</span>
+        Maintained and operated audio equipment and technical effects in live broadcasts under high pressure, demonstrating quick problem-solving and technical proficiency.</div>
+      <div class="entry"><b>Editor-in-Chief</b>, Precious Gazette, PHSZ<span class="when">May 2023 – June 2023</span>
+        Managed the production of the school publication, ensuring accuracy in content while meeting strict editorial deadlines.</div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ===================== DOMAIN 2 ===================== -->
+<div class="panel" id="d2">
+  <button class="close" aria-label="Close">✕</button>
+  <div class="sheet">
+    <span class="sc t"></span>
+    <div class="title">
+      <h2>Hobbies &amp; Interests</h2><p>get to know me!</p>
+    </div>
+
+    <!-- INSTRUMENTS (Realistic Physical Cut-outs) -->
+    <div class="box"><h3>♪ Playing Instruments</h3><div class="body">
+      <p style="text-align:center">I play the piano, ukulele, guitar, bass, violin, and drums, but the <b>ukulele</b> and <b>piano</b> are my main loves.</p>
+      <div class="stickers">
+
+        <!-- 1. REALISTIC SOPRANO UKULELE -->
+        <div class="sticker main" style="--r:-5deg">
+          <svg viewBox="0 0 90 175">
+            <g fill="#e8dcc4" stroke="#261208" stroke-width="1">
+              <rect x="31" y="7" width="5" height="3.5" rx="1"/><rect x="31" y="14" width="5" height="3.5" rx="1"/>
+              <rect x="54" y="7" width="5" height="3.5" rx="1"/><rect x="54" y="14" width="5" height="3.5" rx="1"/>
+            </g>
+            <path d="M36 4 H54 L52 24 H38 Z" fill="#4a210d" stroke="#1f0b04" stroke-width="1.5"/>
+            <rect x="40" y="24" width="10" height="66" fill="#2c1308" stroke="#1a0903" stroke-width="1.2"/>
+            <g stroke="#c7b293" stroke-width=".9">
+              <line x1="40" y1="32" x2="50" y2="32"/><line x1="40" y1="40" x2="50" y2="40"/><line x1="40" y1="48" x2="50" y2="48"/>
+              <line x1="40" y1="56" x2="50" y2="56"/><line x1="40" y1="64" x2="50" y2="64"/><line x1="40" y1="72" x2="50" y2="72"/>
+            </g>
+            <circle cx="45" cy="44" r="1.2" fill="#f5ebd6"/><circle cx="45" cy="60" r="1.2" fill="#f5ebd6"/>
+            <path d="M45 78 C21 78 17 104 29 114 C11 126 16 164 45 164 C74 164 79 126 61 114 C73 104 69 78 45 78 Z"
+                  fill="url(#koaWood)" stroke="#240c03" stroke-width="2"/>
+            <circle cx="45" cy="118" r="13" fill="none" stroke="#e3b86b" stroke-width="1.8" stroke-dasharray="2 1.5"/>
+            <circle cx="45" cy="118" r="10.5" fill="#140703" stroke="#2c1106" stroke-width="1.2"/>
+            <rect x="33" y="141" width="24" height="6" rx="1.5" fill="#2b1207"/>
+            <line x1="35" y1="143" x2="55" y2="143" stroke="#f7eedc" stroke-width="1.5"/>
+            <g stroke="#f5eedc" stroke-width=".75">
+              <line x1="41.5" y1="22" x2="40" y2="143"/><line x1="43.8" y1="22" x2="43.2" y2="143"/>
+              <line x1="46.2" y1="22" x2="46.8" y2="143"/><line x1="48.5" y1="22" x2="50" y2="143"/>
+            </g>
+          </svg>
+          <span>Ukulele</span>
+        </div>
+
+        <!-- 2. REALISTIC UPRIGHT / GRAND PIANO KEYBED & FALLBOARD -->
+        <div class="sticker main" style="--r:4deg">
+          <svg viewBox="0 0 110 140">
+            <!-- Mahogany Piano Cabinet & Music Desk -->
+            <rect x="10" y="24" width="90" height="84" rx="4" fill="#3a120a" stroke="#140402" stroke-width="2"/>
+            <rect x="24" y="10" width="62" height="26" rx="2" fill="#521b10" stroke="#140402" stroke-width="1.5"/>
+            <!-- Sheet Music on Desk -->
+            <rect x="32" y="13" width="22" height="20" fill="#f7ebd2" stroke="#8c7a5b" stroke-width=".8"/>
+            <rect x="56" y="13" width="22" height="20" fill="#f7ebd2" stroke="#8c7a5b" stroke-width=".8"/>
+            <g stroke="#3b2c1d" stroke-width=".7"><line x1="35" y1="18" x2="51" y2="18"/><line x1="35" y1="22" x2="51" y2="22"/><line x1="35" y1="26" x2="51" y2="26"/>
+            <line x1="59" y1="18" x2="75" y2="18"/><line x1="59" y1="22" x2="75" y2="22"/><line x1="59" y1="26" x2="75" y2="26"/></g>
+            <!-- Brass Hinge & Nameplate -->
+            <rect x="44" y="42" width="22" height="3.5" rx="1" fill="url(#brassMetal)"/>
+            <!-- Ivory White Keys -->
+            <rect x="14" y="50" width="82" height="44" rx="2" fill="#fbf3e1" stroke="#1c0f0a" stroke-width="1.5"/>
+            <g stroke="#291a12" stroke-width="1">
+              <line x1="25.7" y1="50" x2="25.7" y2="94"/><line x1="37.4" y1="50" x2="37.4" y2="94"/>
+              <line x1="49.1" y1="50" x2="49.1" y2="94"/><line x1="60.8" y1="50" x2="60.8" y2="94"/>
+              <line x1="72.5" y1="50" x2="72.5" y2="94"/><line x1="84.2" y1="50" x2="84.2" y2="94"/>
+            </g>
+            <!-- Ebony Black Keys with Top Bevel -->
+            <g fill="#140d0f" stroke="#000" stroke-width="1">
+              <rect x="21" y="50" width="8" height="27" rx="1"/><rect x="33" y="50" width="8" height="27" rx="1"/>
+              <rect x="56" y="50" width="8" height="27" rx="1"/><rect x="68" y="50" width="8" height="27" rx="1"/>
+              <rect x="80" y="50" width="8" height="27" rx="1"/>
+            </g>
+            <!-- Brass Sustain Pedals below -->
+            <rect x="45" y="108" width="4" height="14" fill="url(#brassMetal)" stroke="#241304" stroke-width=".9"/>
+            <rect x="53" y="108" width="4" height="14" fill="url(#brassMetal)" stroke="#241304" stroke-width=".9"/>
+            <rect x="61" y="108" width="4" height="14" fill="url(#brassMetal)" stroke="#241304" stroke-width=".9"/>
+          </svg>
+          <span>Piano</span>
+        </div>
+
+        <!-- 3. REALISTIC SUNBURST ACOUSTIC DREADNOUGHT GUITAR -->
+        <div class="sticker" style="--r:-3deg">
+          <svg viewBox="0 0 100 190">
+            <!-- Chrome Tuning Keys (3 per side) -->
+            <g fill="url(#chromeMetal)" stroke="#1f1f1f" stroke-width=".9">
+              <rect x="37" y="7" width="4.5" height="3.5" rx="1"/><rect x="37" y="14" width="4.5" height="3.5" rx="1"/><rect x="37" y="21" width="4.5" height="3.5" rx="1"/>
+              <rect x="58.5" y="7" width="4.5" height="3.5" rx="1"/><rect x="58.5" y="14" width="4.5" height="3.5" rx="1"/><rect x="58.5" y="21" width="4.5" height="3.5" rx="1"/>
+            </g>
+            <!-- Headstock -->
+            <path d="M42 4 H58 L56 28 H44 Z" fill="#2b1208" stroke="#120602" stroke-width="1.4"/>
+            <!-- Rosewood Fretboard with Fret Wires & Inlays -->
+            <rect x="45" y="28" width="10" height="72" fill="#261007" stroke="#120602" stroke-width="1.2"/>
+            <g stroke="#d4c5ab" stroke-width=".8">
+              <line x1="45" y1="36" x2="55" y2="36"/><line x1="45" y1="44" x2="55" y2="44"/><line x1="45" y1="52" x2="55" y2="52"/>
+              <line x1="45" y1="60" x2="55" y2="60"/><line x1="45" y1="68" x2="55" y2="68"/><line x1="45" y1="76" x2="55" y2="76"/>
+              <line x1="45" y1="84" x2="55" y2="84"/><line x1="45" y1="92" x2="55" y2="92"/>
+            </g>
+            <circle cx="50" cy="48" r="1.1" fill="#f7eedc"/><circle cx="50" cy="64" r="1.1" fill="#f7eedc"/><circle cx="50" cy="80" r="1.1" fill="#f7eedc"/>
+            <!-- Dreadnought Acoustic Body with Cream Binding -->
+            <path d="M50 86 C26 86 20 110 31 122 C13 136 16 178 50 178 C84 178 87 136 69 122 C80 110 74 86 50 86 Z"
+                  fill="url(#sunburstWood)" stroke="#f5e6c8" stroke-width="1.8"/>
+            <path d="M50 86 C26 86 20 110 31 122 C13 136 16 178 50 178 C84 178 87 136 69 122 C80 110 74 86 50 86 Z"
+                  fill="none" stroke="#1a0803" stroke-width="1.2"/>
+            <!-- Tortoiseshell Pickguard -->
+            <path d="M60 115 C69 116 74 128 69 138 C65 144 58 142 58 134 C61 129 61 120 60 115 Z" fill="#4a1109" stroke="#1f0502" stroke-width=".9"/>
+            <!-- Soundhole & Rosette -->
+            <circle cx="50" cy="122" r="14" fill="none" stroke="#f2d59b" stroke-width="1.6"/>
+            <circle cx="50" cy="122" r="11.5" fill="#120603"/>
+            <!-- Rosewood Belly Bridge with 6 Bridge Pins -->
+            <path d="M35 150 H65 L63 157 H37 Z" fill="#240e06" stroke="#0f0502" stroke-width="1"/>
+            <line x1="38" y1="152" x2="62" y2="152" stroke="#fff9eb" stroke-width="1.4"/>
+            <!-- 6 Steel Strings -->
+            <g stroke="#e8dfd1" stroke-width=".6">
+              <line x1="46" y1="26" x2="42" y2="152"/><line x1="47.6" y1="26" x2="45.2" y2="152"/>
+              <line x1="49.2" y1="26" x2="48.4" y2="152"/><line x1="50.8" y1="26" x2="51.6" y2="152"/>
+              <line x1="52.4" y1="26" x2="54.8" y2="152"/><line x1="54" y1="26" x2="58" y2="152"/>
+            </g>
+          </svg>
+          <span>Guitar</span>
+        </div>
+
+        <!-- 4. REALISTIC ELECTRIC BASS GUITAR (Precision / Jazz Style) -->
+        <div class="sticker" style="--r:5deg">
+          <svg viewBox="0 0 100 195">
+            <!-- 4 Clover Tuning Keys (4-in-line Fender style) -->
+            <g fill="url(#chromeMetal)" stroke="#1c1c1c" stroke-width="1">
+              <circle cx="40" cy="7" r="3"/><circle cx="40" cy="13" r="3"/><circle cx="40" cy="19" r="3"/><circle cx="40" cy="25" r="3"/>
+            </g>
+            <!-- Maple Headstock & Long-scale Neck -->
+            <path d="M44 4 C54 4 57 12 54 28 H45 Z" fill="#dfb36c" stroke="#3b230a" stroke-width="1.4"/>
+            <rect x="46" y="28" width="8" height="84" fill="#291208" stroke="#120602" stroke-width="1.2"/>
+            <g stroke="#cfc2ab" stroke-width=".75">
+              <line x1="46" y1="38" x2="54" y2="38"/><line x1="46" y1="48" x2="54" y2="48"/><line x1="46" y1="58" x2="54" y2="58"/>
+              <line x1="46" y1="68" x2="54" y2="68"/><line x1="46" y1="78" x2="54" y2="78"/><line x1="46" y1="88" x2="54" y2="88"/><line x1="46" y1="98" x2="54" y2="98"/>
+            </g>
+            <!-- Offset Double-Cutaway Bass Body -->
+            <path d="M36 92 C29 92 26 112 31 126 C18 142 18 182 48 184 C78 186 82 152 70 132 C76 118 72 104 65 104 C61 104 59 114 54 114 H46 C42 114 41 92 36 92 Z"
+                  fill="url(#bassBody)" stroke="#1a0307" stroke-width="1.8"/>
+            <!-- Cream Pickguard -->
+            <path d="M43 114 H56 C62 118 67 132 62 148 L48 164 L32 146 C30 132 36 118 43 114 Z"
+                  fill="#f4e8ce" stroke="#291c12" stroke-width="1.1"/>
+            <!-- Split-coil Humbucker Pickups with Pole Pieces -->
+            <rect x="41" y="128" width="9" height="6" rx="1" fill="#18181a" stroke="#000" stroke-width=".9"/>
+            <rect x="50" y="133" width="9" height="6" rx="1" fill="#18181a" stroke="#000" stroke-width=".9"/>
+            <!-- Chrome Bridge & Knurled Control Knobs -->
+            <rect x="41" y="162" width="18" height="7" rx="1" fill="url(#chromeMetal)" stroke="#1f1f1f" stroke-width="1"/>
+            <circle cx="62" cy="156" r="2.8" fill="url(#chromeMetal)" stroke="#111" stroke-width=".9"/>
+            <circle cx="57" cy="166" r="2.8" fill="url(#chromeMetal)" stroke="#111" stroke-width=".9"/>
+            <!-- 4 Thick Wound Bass Strings -->
+            <g stroke="#d8dde3" stroke-width="1">
+              <line x1="47.2" y1="26" x2="44.5" y2="162"/><line x1="49" y1="26" x2="48.2" y2="162"/>
+              <line x1="51" y1="26" x2="51.8" y2="162"/><line x1="52.8" y1="26" x2="55.5" y2="162"/>
+            </g>
+          </svg>
+          <span>Bass</span>
+        </div>
+
+        <!-- 5. REALISTIC VIOLIN & HORSEHAIR BOW -->
+        <div class="sticker" style="--r:-4deg">
+          <svg viewBox="0 0 100 185">
+            <!-- Carved Scroll & Pegbox -->
+            <circle cx="50" cy="10" r="5.5" fill="#5e2108" stroke="#1f0902" stroke-width="1.4"/>
+            <circle cx="50" cy="10" r="2.2" fill="#290c02"/>
+            <g fill="#1c0d07">
+              <rect x="40" y="16" width="6" height="3" rx="1"/><rect x="40" y="23" width="6" height="3" rx="1"/>
+              <rect x="54" y="19" width="6" height="3" rx="1"/><rect x="54" y="26" width="6" height="3" rx="1"/>
+            </g>
+            <!-- Ebony Fingerboard -->
+            <path d="M47 15 H53 L55 96 H45 Z" fill="#171210"/>
+            <!-- Purfled Violin Body with C-Bouts -->
+            <path d="M50 58 C31 58 27 78 36 86 C39 90 39 98 35 102 C22 112 22 152 50 152 C78 152 78 112 65 102 C61 98 61 90 64 86 C73 78 69 58 50 58 Z"
+                  fill="url(#violinWood)" stroke="#290c02" stroke-width="1.8"/>
+            <!-- Fine Purfling Line -->
+            <path d="M50 61 C34 61 30 79 38 86 C41 90 41 98 37 102 C25 111 25 149 50 149 C75 149 75 111 63 102 C59 98 59 90 62 86 C70 79 66 61 50 61 Z"
+                  fill="none" stroke="#1c0802" stroke-width=".8"/>
+            <!-- Carved F-Holes -->
+            <path d="M38 96 C35 104 37 114 34 120 M62 96 C65 104 63 114 66 120" fill="none" stroke="#140501" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- Maple Bridge & Ebony Tailpiece + Chinrest -->
+            <rect x="43" y="108" width="14" height="3.5" fill="#e8c384" stroke="#4a2b0d" stroke-width=".7"/>
+            <path d="M46 124 H54 L52 150 H48 Z" fill="#171210"/>
+            <ellipse cx="38" cy="144" rx="10" ry="6" transform="rotate(-18 38 144)" fill="#1c1411" stroke="#080504" stroke-width="1.2"/>
+            <!-- 4 Fine Strings -->
+            <g stroke="#e8dfd1" stroke-width=".6">
+              <line x1="48" y1="16" x2="47.5" y2="124"/><line x1="49.3" y1="16" x2="49.1" y2="124"/>
+              <line x1="50.7" y1="16" x2="50.9" y2="124"/><line x1="52" y1="16" x2="52.5" y2="124"/>
+            </g>
+            <!-- Pernambuco Wood Bow with White Horsehair -->
+            <line x1="14" y1="176" x2="86" y2="46" stroke="#6b230b" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="17" y1="178" x2="87" y2="50" stroke="#f7f1e3" stroke-width="1.2"/>
+            <rect x="13" y="171" width="6" height="5" transform="rotate(-61 13 171)" fill="#171210"/>
+          </svg>
+          <span>Violin</span>
+        </div>
+
+        <!-- 6. REALISTIC SNARE DRUM & HICKORY DRUMSTICKS -->
+        <div class="sticker" style="--r:3deg">
+          <svg viewBox="0 0 110 155">
+            <!-- Hickory Drumsticks crossed above -->
+            <g stroke="#4a2e10" stroke-width="1">
+              <path d="M18 18 L66 76 L63 79 L15 21 Z" fill="#dfb169"/>
+              <ellipse cx="65.5" cy="78.5" rx="2.8" ry="2" transform="rotate(48 65.5 78.5)" fill="#dfb169"/>
+              <path d="M92 18 L44 76 L47 79 L95 21 Z" fill="#dfb169"/>
+              <ellipse cx="44.5" cy="78.5" rx="2.8" ry="2" transform="rotate(-48 44.5 78.5)" fill="#dfb169"/>
+            </g>
+            <!-- Burgundy Lacquer Snare Shell -->
+            <path d="M16 74 V116 C16 128 94 128 94 116 V74 Z" fill="url(#bassBody)" stroke="#170408" stroke-width="2"/>
+            <!-- Coated Remo Drumhead -->
+            <ellipse cx="55" cy="74" rx="39" ry="13" fill="#f7eedc" stroke="#1f1a17" stroke-width="2"/>
+            <ellipse cx="55" cy="74" rx="35" ry="11" fill="none" stroke="#d4c5a9" stroke-width="1"/>
+            <!-- Chrome Rim & Tension Lugs -->
+            <path d="M16 74 C16 86 94 86 94 74" fill="none" stroke="url(#chromeMetal)" stroke-width="4.5"/>
+            <path d="M16 116 C16 128 94 128 94 116" fill="none" stroke="url(#chromeMetal)" stroke-width="4"/>
+            <g fill="url(#chromeMetal)" stroke="#1f2226" stroke-width="1">
+              <rect x="23" y="83" width="5" height="29" rx="1.5"/>
+              <rect x="41" y="87" width="5" height="31" rx="1.5"/>
+              <rect x="64" y="87" width="5" height="31" rx="1.5"/>
+              <rect x="82" y="83" width="5" height="29" rx="1.5"/>
+            </g>
+          </svg>
+          <span>Drums</span>
+        </div>
+
+      </div>
+      <p style="text-align:center;font-family:'Times New Roman',Times,Georgia,serif;font-style:italic;font-weight:bold;font-size:1.1rem;color:var(--wine)">Try the keys ↓</p>
+      <div class="piano" id="piano"></div>
+    </div></div>
+
+    <!-- DRAWING -->
+    <div class="box"><h3>✎ Drawing</h3><div class="body">
+      <p>My little gallery. <span class="edit">(Note to Leah: to add more, copy one &lt;figure&gt; line below and change the file name, like images/drawing7.jpg.)</span></p>
+      <div class="grid">
+        <figure class="pic drawing"><img data-img="images/drawing1" alt=""><figcaption>Drawing 1</figcaption></figure>
+        <figure class="pic drawing"><img data-img="images/drawing2" alt=""><figcaption>Drawing 2</figcaption></figure>
+        <figure class="pic drawing"><img data-img="images/drawing3" alt=""><figcaption>Drawing 3</figcaption></figure>
+        <figure class="pic drawing"><img data-img="images/drawing4" alt=""><figcaption>Drawing 4</figcaption></figure>
+      </div>
+    </div></div>
+
+    <!-- ANIMATED SHOWS -->
+    <div class="box"><h3>📺 Animated Shows</h3><div class="body">
+      <div class="spot">
+        <figure class="pic wide"><img data-img="images/arcane" alt=""><figcaption>Arcane</figcaption></figure>
+        <div><span class="tag">my favorite 🧪</span><h4>Arcane</h4>
+          <p class="edit">Note to Leah: write here why you love Arcane (favorite character, scene, soundtrack...).</p></div>
+      </div>
+      <div class="grid">
+        <figure class="pic"><img data-img="images/avatar" alt=""><figcaption>Avatar: The Last Airbender</figcaption></figure>
+        <figure class="pic"><img data-img="images/gravityfalls" alt=""><figcaption>Gravity Falls</figcaption></figure>
+        <figure class="pic"><img data-img="images/stevenuniverse" alt=""><figcaption>Steven Universe</figcaption></figure>
+      </div>
+    </div></div>
+
+    <!-- MUSICALS -->
+    <div class="box"><h3>🎭 Musicals</h3><div class="body">
+      <div class="ticket">★ ADMIT ONE ★ · front row, always<small>Hamilton · Wicked · Heathers · Mean Girls · Dear Evan Hansen · EPIC</small></div>
+      <div class="grid">
+        <figure class="pic"><img data-img="images/hamilton" alt=""><figcaption>Hamilton</figcaption></figure>
+        <figure class="pic"><img data-img="images/wicked" alt=""><figcaption>Wicked</figcaption></figure>
+        <figure class="pic"><img data-img="images/heathers" alt=""><figcaption>Heathers</figcaption></figure>
+        <figure class="pic"><img data-img="images/evanhansen" alt=""><figcaption>Dear Evan Hansen</figcaption></figure>
+      </div>
+    </div></div>
+
+    <!-- GAMES -->
+    <div class="box"><h3>🎮 Games I Play</h3><div class="body">
+      <div class="grid">
+        <figure class="pic"><img data-img="images/roblox" alt=""><figcaption>Roblox</figcaption></figure>
+        <figure class="pic"><img data-img="images/mobilelegends" alt=""><figcaption>Mobile Legends</figcaption></figure>
+        <figure class="pic"><img data-img="images/minecraft" alt=""><figcaption>Minecraft</figcaption></figure>
+      </div>
+    </div></div>
+
+    <!-- MCR + RECORD PLAYER -->
+    <div class="box"><h3>♫ Favorite Band: My Chemical Romance</h3><div class="body">
+      <p style="text-align:center">My favorite song of theirs: <i>I Don't Love You</i>. Drop the needle:</p>
+      <div class="deck" id="deck">
+        <div class="platter"><div class="vinyl" id="vinyl"><div class="label"><img data-img="images/mcr" alt="">MCR</div></div></div>
+        <div class="pivot"></div><div class="arm"></div>
+      </div>
+      <button class="playbtn" id="playbtn">▶ Play</button>
+      <div class="song">I Don't Love You</div>
+      <audio id="song" src="audio/i-dont-love-you.mp3" loop></audio>
+    </div></div>
+  </div>
+</div>
+
+<!-- ===================== DOMAIN 3 ===================== -->
+<div class="panel" id="d3">
+  <button class="close" aria-label="Close">✕</button>
+  <div class="sheet">
+    <span class="sc t"></span>
+    <div class="title">
+      <h2>My Activities</h2><p>my work, term by term</p>
+    </div>
+
+    <p class="edit" style="margin:16px 6px 0;color:#ffd0c8">Note to Leah: to add a file, upload it to the "files" folder on Neocities, then change a "Coming soon" line below to, for example:
+    &lt;a class="slot" href="files/activity1.pdf"&gt;Activity 1&lt;/a&gt;</p>
+
+    <div class="box"><h3>❦ Prelim</h3><div class="body"><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))">
+      <a class="slot">Coming soon</a><a class="slot">Coming soon</a><a class="slot">Coming soon</a></div></div></div>
+    <div class="box"><h3>❦ Midterm</h3><div class="body"><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))">
+      <a class="slot">Coming soon</a><a class="slot">Coming soon</a><a class="slot">Coming soon</a></div></div></div>
+    <div class="box"><h3>❦ Finals</h3><div class="body"><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))">
+      <a class="slot">Coming soon</a><a class="slot">Coming soon</a><a class="slot">Coming soon</a></div></div></div>
+  </div>
+</div>
+
+<!-- ===================== DOMAIN 4 ===================== -->
+<div class="panel" id="d4">
+  <button class="close" aria-label="Close">✕</button>
+  <div class="sheet">
+    <span class="sc t"></span>
+    <div class="title">
+      <h2>Reflection</h2><p>in my own words</p>
+    </div>
+    <div class="box"><h3>✎ Dear reader,</h3><div class="body">
+      <div class="write">
+        <!-- WRITE YOUR REFLECTION BELOW. Replace the red text. Each paragraph goes between <p> and </p> -->
+        <p class="edit">Note to Leah: replace this with your reflection.</p>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<script>
+/* pictures: tries png (for cut-outs), then jpg, jpeg, webp. Missing = empty frame */
+document.querySelectorAll('img[data-img]').forEach(img=>{
+  const base=img.dataset.img,exts=['png','jpg','jpeg','webp'];let i=0;
+  const next=()=>{ if(i>=exts.length){img.remove();return;} img.src=base+'.'+exts[i++]; };
+  img.onerror=next;
+  img.onload=()=>{ if(/\.png$/.test(img.src)&&img.parentElement)img.parentElement.classList.add('png'); };
+  next();
+});
+
+/* REALISTIC DRAPING FAIRY LIGHTS GENERATOR */
+(function buildFairyLights(){
+  const wireSvg = document.getElementById('lights-wire');
+  const container = document.getElementById('lights');
+  const swags = 6; // 6 graceful catenary drapes across the viewport
+  const bulbsPerSwag = 4;
+  const totalBulbs = swags * bulbsPerSwag;
+  const width = 1440;
+  const swagWidth = width / swags;
+
+  // Draw braided dark copper wire with realistic catenary curves
+  let pathD = `M 0,4`;
+  for(let s = 0; s < swags; s++){
+    const x0 = s * swagWidth;
+    const x1 = (s + 1) * swagWidth;
+    const xm = (x0 + x1) / 2;
+    pathD += ` Q ${xm},44 ${x1},4`;
+  }
+  const wireShadow = document.createElementNS('http://www.w3.org/2000/svg','path');
+  wireShadow.setAttribute('d', pathD);
+  wireShadow.setAttribute('fill', 'none');
+  wireShadow.setAttribute('stroke', '#090402');
+  wireShadow.setAttribute('stroke-width', '3.2');
+
+  const wireCopper = document.createElementNS('http://www.w3.org/2000/svg','path');
+  wireCopper.setAttribute('d', pathD);
+  wireCopper.setAttribute('fill', 'none');
+  wireCopper.setAttribute('stroke', '#3d2314');
+  wireCopper.setAttribute('stroke-width', '1.4');
+  wireCopper.setAttribute('stroke-dasharray', '4 2');
+
+  wireSvg.appendChild(wireShadow);
+  wireSvg.appendChild(wireCopper);
+
+  // Place bulbs directly along the mathematical quadratic Bezier curve
+  for(let i = 0; i < totalBulbs; i++){
+    const swagIdx = Math.floor(i / bulbsPerSwag);
+    const localIdx = i % bulbsPerSwag;
+    const t = (localIdx + 0.5) / bulbsPerSwag; // normalized position along swag (0..1)
+
+    // Quadratic Bezier Y(t) for P0=(0,4), P1=(0.5,44), P2=(1,4)
+    const y = (1 - t)*(1 - t)*4 + 2*(1 - t)*t*44 + t*t*4;
+    // Derivative dY/dt to tilt bulb naturally with wire gravity
+    const dydt = 2*(1 - t)*(44 - 4) + 2*t*(4 - 44);
+    const angleDeg = Math.atan2(dydt, swagWidth) * (180 / Math.PI) * 0.45;
+
+    const xPercent = ((swagIdx + t) / swags) * 100;
+
+    const unit = document.createElement('div');
+    unit.className = 'bulb-unit' + (i % 3 === 1 ? ' warm-amber' : '');
+    unit.style.left = `calc(${xPercent}% - 5.5px)`;
+    unit.style.top = `${y - 1}px`;
+    unit.style.transform = `rotate(${angleDeg.toFixed(1)}deg)`;
+
+    const socket = document.createElement('div');
+    socket.className = 'bulb-socket';
+
+    const glass = document.createElement('div');
+    glass.className = 'bulb-glass';
+    glass.style.animationDelay = `${-(i * 0.37) % 4.5}s`;
+
+    unit.appendChild(socket);
+    unit.appendChild(glass);
+    container.appendChild(unit);
+  }
+})();
+
+/* open / close the four domains */
+const song=document.getElementById('song'),vinyl=document.getElementById('vinyl'),
+      deck=document.getElementById('deck'),btn=document.getElementById('playbtn');
+function stopSong(){song.pause();vinyl.classList.remove('playing');deck.classList.remove('on');btn.textContent='▶ Play';}
+function closeAll(){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('open'));
+  document.body.style.overflow='';stopSong();
+}
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{
+  closeAll();
+  const p=document.getElementById(b.dataset.open);p.classList.add('open');p.scrollTop=0;
+  document.body.style.overflow='hidden';
+}));
+document.querySelectorAll('.close').forEach(c=>c.addEventListener('click',closeAll));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();});
+
+/* little piano (uses the browser's own sound, no files needed) */
+const piano=document.getElementById('piano');
+const whites=[261.63,293.66,329.63,349.23,392,440,493.88,523.25];
+const blacks={0:277.18,1:311.13,3:369.99,4:415.3,5:466.16};
+let ctx;
+function play(freq,el){
+  ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+  const o=ctx.createOscillator(),g=ctx.createGain();
+  o.type='triangle';o.frequency.value=freq;
+  g.gain.setValueAtTime(.25,ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+1.2);
+  o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+1.2);
+  el.classList.add('on');setTimeout(()=>el.classList.remove('on'),250);
+}
+whites.forEach((f,i)=>{
+  const k=document.createElement('div');k.className='key';
+  k.addEventListener('click',()=>play(f,k));piano.appendChild(k);
+  if(blacks[i]){
+    const b=document.createElement('div');b.className='key black';
+    b.style.left=(10+(i+1)*34)+'px';
+    b.addEventListener('click',e=>{e.stopPropagation();play(blacks[i],b);});
+    piano.appendChild(b);
+  }
+});
+
+/* record player */
+btn.addEventListener('click',()=>{
+  if(song.paused){
+    song.play().then(()=>{vinyl.classList.add('playing');deck.classList.add('on');btn.textContent='❚❚ Pause';})
+      .catch(()=>{btn.textContent='Song file not found';});
+  }else stopSong();
+});
+</script>
+</body>
+</html>
